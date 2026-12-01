@@ -56,9 +56,10 @@ MOSTPINN.partners = [
     note: `Numerical methods and deep learning for forward and inverse problems governed by PDEs.`,
     team: [
       { name: `Judit Muñoz-Matute`, role: `Ramón y Cajal and Ikerbasque Research Fellow`, photo: `` },
-      { name: `Javier Del Ser`,     role: `Distinguished Research Scientist, AI`,          photo: `` },
+      { name: `Carlos Uriarte`,     role: `Researcher`,                                    photo: `uriarte.jpg` },
     ],
   },
+
   {
     acronym: `UTHESSALY`, name: `University of Thessaly`, city: `Volos`, country: `Greece`,
     status: `Beneficiary`, web: `https://www.uth.gr`,
