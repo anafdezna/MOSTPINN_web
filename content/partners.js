@@ -38,7 +38,7 @@ MOSTPINN.partners = [
   {
     acronym: `BSC`, name: `Barcelona Supercomputing Center`, city: `Barcelona`, country: `Spain`,
     status: `Beneficiary`, web: `https://www.bsc.es`,
-    pi: `David Modesto`, position: `Research Scientist`, email: `david.modesto@bsc.es`, photo: ``,
+    pi: `David Modesto`, position: `Research Scientist`, email: `david.modesto@bsc.es`, photo: `David Modesto.png`,
     role: `Leads WP2 (real-time adaptive control).`,
     note: `Technical coordinator of the Dual-use Technologies group at BSC, leading its Artificial Intelligence line.`,
     team: [
