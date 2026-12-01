@@ -9,7 +9,8 @@
    The website decides by itself where to show each item:
      - "Upcoming and in progress" until its end date has passed,
        then "Latest". Items of type `News` always go to "Latest".
-     - Items of type `Secondment` also appear in the Secondments section.
+     - Announcing a secondment here does NOT add it to the Secondments
+       section: completed secondments go in content/secondments/secondments.js
 
    RULES: values between backticks ` `, a comma at the end of each line,
    dates as YYYY-MM-DD, an empty line between paragraphs of "text".
@@ -71,7 +72,7 @@ This is the first research stay of MOST-PINN.
     from:    `BCAM`,
     to:      `PUCV`,
     task:    ``,
-    photos:  [],
+    photos:  [`logo_IMA_PUCV.png`],
     caption: ``,
     link:    ``,
     summary: `Pablo Herrera, researcher at BCAM, spends six weeks at the Institute of Mathematics of the Pontificia Universidad Católica de Valparaíso, one of the associated partners of MOST-PINN.`,

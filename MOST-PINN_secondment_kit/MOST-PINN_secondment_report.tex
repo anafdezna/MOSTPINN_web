@@ -1,0 +1,153 @@
+% MOST-PINN - Instructions for secondees. Compile with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{xcolor,graphicx,fancyvrb,enumitem,booktabs,tabularx,array}
+\usepackage[most]{tcolorbox}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{0B2545}\definecolor{aqua}{HTML}{0B7F75}\definecolor{lime}{HTML}{C4EE3A}\definecolor{soft}{HTML}{EEF3F7}\definecolor{alert}{HTML}{8A1C1C}
+\hypersetup{colorlinks,urlcolor=aqua,linkcolor=aqua}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{itemsep=3pt,topsep=3pt}
+\newcommand{\bt}{\texttt{\textasciigrave}}
+\newtcolorbox{codebox}{colback=soft,colframe=aqua,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt}
+\newtcolorbox{warn}{colback=alert!6,colframe=alert,boxrule=0.6pt,leftrule=4pt,arc=1pt}
+\newtcolorbox{step}[1]{colback=white,colframe=navy,boxrule=0.6pt,arc=2pt,title={\bfseries #1},fonttitle=\large,coltitle=white,colbacktitle=navy}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=navy,colframe=navy,arc=0pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+\color{white}{\color{lime}\bfseries MOST-PINN · Marie Skłodowska-Curie Staff Exchanges}\par\smallskip
+{\fontsize{22}{26}\selectfont\bfseries How to report your secondment}\par\smallskip
+Your report will be published on the project website. It takes about 15 minutes.
+\end{tcolorbox}
+
+\section*{What to send}
+When your secondment has \textbf{finished}, send \textbf{one e-mail} to
+\textbf{\href{mailto:afernandez@bcamath.org}{afernandez@bcamath.org}} with:
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Subject:} \texttt{MOST-PINN secondment - Surname}
+  \item \textbf{The file \texttt{secondment\_item.txt} filled in}, attached (it comes with these instructions). Please do not paste it into Word.
+  \item \textbf{1 to 3 photos} attached (JPG or PNG, landscape if possible, ideally less than 2~MB each).
+\end{enumerate}
+
+\begin{warn}\textbf{Photos:} make sure that everybody who appears in them agrees to their publication on the website.\end{warn}
+
+\begin{step}{Step 1 · Name your photos}
+Rename each photo as \texttt{YYYY-MM-DD\_surname\_1.jpg}, \texttt{\dots\_2.jpg}, \texttt{\dots\_3.jpg}, using the \textbf{start date} of your secondment, your surname in lowercase without accents, and a number.
+
+Example: \texttt{2027-01-10\_munoz\_1.jpg}
+\end{step}
+
+\begin{step}{Step 2 · Fill in \texttt{secondment\_item.txt}}
+Open the file with a plain-text editor (Notepad on Windows, TextEdit on Mac, or any code editor) and write your information \textbf{between the two backticks} \bt\ \bt\ of each line. This is the file:
+
+\begin{codebox}
+\begin{Verbatim}[fontsize=\small]
+  {
+    type:    `Secondment`,
+    title:   ``,
+    start:   ``,
+    end:     ``,
+    place:   ``,
+    who:     ``,
+    from:    ``,
+    to:      ``,
+    task:    ``,
+    photos:  [``],
+    caption: ``,
+    link:    ``,
+    summary: ``,
+    text: `
+
+`,
+  },
+\end{Verbatim}
+\end{codebox}
+\end{step}
+
+\section*{What goes in each field}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabularx}{\linewidth}{>{\ttfamily\bfseries}p{1.6cm}X>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+\normalfont\bfseries Field & What to write & Example\\
+\midrule
+type    & Leave it as it is: \texttt{Secondment}. & \texttt{Secondment}\\
+title   & One sentence, in English. & \texttt{Judit Muñoz-Matute works on PINN–PGD models at ENSAM}\\
+start   & First day of the secondment, \textbf{YYYY-MM-DD}. & \texttt{2027-01-10}\\
+end     & Last day, \textbf{YYYY-MM-DD}. & \texttt{2027-04-10}\\
+place   & City of the host institution. & \texttt{Paris}\\
+who     & Your name and your home institution in brackets. & \texttt{Judit Muñoz-Matute (UPV/EHU)}\\
+from    & Acronym of your home institution. & \texttt{UPV/EHU}\\
+to      & Acronym of the host institution. & \texttt{ENSAM}\\
+task    & Task of the project you worked on (empty if none). & \texttt{T3.3}\\
+photos  & The names of your photos, each one between backticks and separated by commas. & \texttt{[\bt 2027-01-10\_munoz\_1.jpg\bt , \bt 2027-01-10\_munoz\_2.jpg\bt ]}\\
+caption & Short description of the photos (optional). & \texttt{With the PIMM team at Arts et Métiers}\\
+link    & A web link about the work, e.g. a paper (optional). & \\
+summary & One or two sentences that summarise the stay. & \\
+text    & 150–300 words: objectives, people you worked with, main outcomes. Write it \textbf{between the two empty lines}, and leave an empty line between paragraphs. & \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\section*{Five rules}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Write \textbf{only between the backticks} \bt\ \bt. Do not delete the backticks, the commas at the end of the lines, or the field names.
+  \item Do \textbf{not} use the backtick character \bt\ inside your texts. Use normal quotes " " or ' ' instead.
+  \item Dates always as \textbf{YYYY-MM-DD} (e.g. \texttt{2027-03-15}).
+  \item Write in \textbf{English}.
+  \item Optional fields can stay empty: \bt\bt.
+\end{enumerate}
+
+\newpage
+\section*{A complete example}
+\begin{codebox}
+\begin{Verbatim}[fontsize=\footnotesize]
+  {
+    type:    `Secondment`,
+    title:   `Vincenzo Nava works on mooring-line monitoring at BCAM`,
+    start:   `2026-12-02`,
+    end:     `2026-12-06`,
+    place:   `Bilbao`,
+    who:     `Vincenzo Nava (POLITO)`,
+    from:    `POLITO`,
+    to:      `BCAM`,
+    task:    `T1.1`,
+    photos:  [`2026-12-02_nava_1.jpg`],
+    caption: `With the BCAM team in Bilbao`,
+    link:    ``,
+    summary: `Project coordinator Vincenzo Nava visited the Basque Center for
+              Applied Mathematics to work on Task 1.1 with the BCAM team.`,
+    text: `
+From 2 to 6 December 2026, Vincenzo Nava, Associate Professor at
+Politecnico di Torino and coordinator of MOST-PINN, visited BCAM in
+Bilbao, hosted by Ana Fernández-Navamuel.
+
+The visit was devoted to Task T1.1. Together with the BCAM team, he
+defined the goals of the structural health monitoring of mooring lines
+and planned the generation and collection of the data of the project.
+`,
+  },
+\end{Verbatim}
+\end{codebox}
+{\small (In the example, the summary is split into two lines only to fit the page. In your file, write each field on a single line, except \texttt{text}.)}
+
+\section*{Checklist before sending}
+\begin{tcolorbox}[colback=soft,colframe=navy,boxrule=0.6pt,arc=2pt]
+\begin{itemize}[label=$\square$]
+  \item All fields are filled in between the backticks (optional ones may stay empty).
+  \item Dates are written as YYYY-MM-DD.
+  \item The photo names in \texttt{photos} are exactly the names of the attached files.
+  \item The e-mail has the subject \texttt{MOST-PINN secondment - Surname}, the file \texttt{secondment\_item.txt} and the photos attached.
+\end{itemize}
+\end{tcolorbox}
+
+Thank you! For any question: \href{mailto:afernandez@bcamath.org}{afernandez@bcamath.org} (WP5, BCAM).
+
+\vfill
+{\footnotesize\color{gray} MOST-PINN has received funding from the European Union's Horizon Europe programme under the Marie Skłodowska-Curie grant agreement No.~101342459.}
+\end{document}

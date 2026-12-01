@@ -6,8 +6,10 @@ content/        TODO lo que cambia:
   settings.js                     fecha de inicio del proyecto
   partners.js                     consorcio (instituciones, IP, equipos)
   people/                         fotos de las personas
-  news_events/news_events.js      noticias, eventos y estancias (lo nuevo arriba)
-  news_events/photos/             fotos de noticias, eventos y estancias
+  news_events/news_events.js      noticias y eventos (lo nuevo arriba)
+  news_events/photos/             fotos de noticias y eventos
+  secondments/secondments.js      estancias TERMINADAS (lo nuevo arriba)
+  secondments/photos/             fotos de las estancias
   publications.js                 publicaciones
 
 Comprobar: abrir la web con ?check al final de la dirección

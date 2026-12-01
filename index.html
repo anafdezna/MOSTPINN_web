@@ -745,7 +745,7 @@ h3.sub{font-family:var(--serif); font-size:21px; font-weight:700; margin:34px 0 
       <div><b>&gt;40%</b><span>target participation of women among secondees</span></div>
     </div>
     <div class="sec-log">
-      <div class="log-head"><h3>Secondments carried out</h3><p>Newest first. Taken automatically from “News and events”.</p></div>
+      <div class="log-head"><h3>Completed secondments</h3><p>Newest first.</p></div>
       <div class="log-stats" id="log-stats"></div>
       <div class="log-cards" id="log-cards"></div>
       <div class="more-wrap" id="log-more-wrap" hidden><button class="btn" type="button" id="log-more">Show all secondments</button></div>
@@ -836,8 +836,10 @@ h3.sub{font-family:var(--serif); font-size:21px; font-weight:700; margin:34px 0 
        content/settings.js                   project start date
        content/partners.js                   consortium (institutions, PIs, teams)
        content/people/                       photos of the people
-       content/news_events/news_events.js    news, events and secondments
-       content/news_events/photos/           photos of news, events and secondments
+       content/news_events/news_events.js    news and events (newest on top)
+       content/news_events/photos/           photos of news and events
+       content/secondments/secondments.js    completed secondments (newest on top)
+       content/secondments/photos/           photos of the secondments
        content/publications.js               publications
      This page does not need to be edited to update the content.
      ===================================================================== -->
@@ -848,6 +850,7 @@ window.addEventListener("error", e => { if (e.filename && /content\//.test(e.fil
 <script src="content/settings.js"></script>
 <script src="content/partners.js"></script>
 <script src="content/news_events/news_events.js"></script>
+<script src="content/secondments/secondments.js"></script>
 <script src="content/publications.js"></script>
 <script>
 (function(){
@@ -869,18 +872,22 @@ const slug = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").
 const today = new Date(); today.setHours(0,0,0,0);
 const logoW = asset("assets/logo-most-pinn-white.png");
 
-/* ---------- news, events and secondments (one list) ---------- */
-const ITEMS = (M.items || []).map((n, i) => {
-  const o = Object.assign({}, n);
-  o.d = parseDate(o.start); o.e = parseDate(o.end) || o.d;
-  o.id = slug((clean(o.start) || "item") + "-" + o.title).slice(0, 80) || "item-" + i;
-  o.photos = (Array.isArray(o.photos) ? o.photos : [o.photos]).map(clean).filter(Boolean).map(p => /^(https?:|data:)/.test(p) ? p : asset("content/news_events/photos/" + p));
-  o.isSec = /secondment/i.test(clean(o.type));
-  if (!clean(o.title)) M.problems.push({file:"news_events/news_events.js", msg:`item ${i+1} has no title`});
-  if (!o.d) M.problems.push({file:"news_events/news_events.js", msg:`"${clean(o.title)}": start date "${clean(o.start)}" is not valid (use YYYY-MM-DD)`});
-  return o;
-}).filter(o => o.d);
-const BYID = {}; ITEMS.forEach(o => BYID[o.id] = o);
+/* ---------- read a list of items (news/events or secondments) ---------- */
+function prepare(list, folder, prefix){
+  return (list || []).map((n, i) => {
+    const o = Object.assign({}, n);
+    o.d = parseDate(o.start); o.e = parseDate(o.end) || o.d;
+    o.id = prefix + (slug((clean(o.start) || "item") + "-" + o.title).slice(0, 80) || i);
+    o.photos = (Array.isArray(o.photos) ? o.photos : [o.photos]).map(clean).filter(Boolean).map(p => /^(https?:|data:)/.test(p) ? p : asset(`content/${folder}/photos/` + p));
+    o.isSec = /secondment/i.test(clean(o.type)) || folder === "secondments";
+    if (!clean(o.title)) M.problems.push({file:`${folder}/${folder}.js`, msg:`item ${i+1} has no title`});
+    if (!o.d) M.problems.push({file:`${folder}/${folder}.js`, msg:`"${clean(o.title)}": start date "${clean(o.start)}" is not valid (use YYYY-MM-DD)`});
+    return o;
+  }).filter(o => o.d);
+}
+const ITEMS = prepare(M.items, "news_events", "n-");          // news and events
+const SECS  = prepare(M.secondments, "secondments", "s-");    // completed secondments
+const BYID = {}; [...ITEMS, ...SECS].forEach(o => BYID[o.id] = o);
 const isCurrent = n => !/^news$/i.test(clean(n.type)) && n.e >= today;   // upcoming or in progress
 const when = n => fmtRange(n.d, n.e);
 const where = n => n.isSec ? [clean(n.from), clean(n.to)].filter(Boolean).join(" → ") + (n.place ? `, ${clean(n.place)}` : "") : clean(n.place);
@@ -909,17 +916,18 @@ function renderNews(){
 }
 document.getElementById("more").onclick = ()=>{ showAll = true; renderNews(); };
 
-/* ---------- secondments section (items of type Secondment) ---------- */
+/* ---------- secondments section (content/secondments/secondments.js) ---------- */
 function renderSecondments(){
-  const sec = ITEMS.filter(n => n.isSec).sort((a,b)=> b.d - a.d);   // newest first
+  const sec = SECS.slice().sort((a,b)=> b.d - a.d);   // newest first
   const statusOf = n => n.d > today ? ["next","Upcoming"] : n.e < today ? ["done","Completed"] : ["now","In progress"];
   const st = sec.map(statusOf);
   const hosts = new Set(sec.map(n=>clean(n.to)).filter(Boolean));
   const days = sec.reduce((t,n)=>{ const stop = n.e < today ? n.e : today; return stop >= n.d ? t + Math.round((stop - n.d)/DAY) + 1 : t; }, 0);
-  document.getElementById("log-stats").innerHTML = [[sec.length,"secondments"],[st.filter(x=>x[0]==="done").length,"completed"],[st.filter(x=>x[0]==="now").length,"in progress"],[hosts.size,"host institutions"],[days,"days on secondment so far"]]
+  const people = new Set(sec.map(n=>clean(n.who)).filter(Boolean));
+  document.getElementById("log-stats").innerHTML = [[sec.length,"completed secondments"],[people.size,"researchers"],[hosts.size,"host institutions"],[days,"days on secondment"]]
     .map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
   const box = document.getElementById("log-cards"), moreW = document.getElementById("log-more-wrap");
-  if (!sec.length){ box.innerHTML = `<div class="empty">The first secondments will appear here as soon as they are published.</div>`; moreW.hidden = true; return; }
+  if (!sec.length){ box.innerHTML = `<div class="empty">Completed secondments will be listed here. The first ones are under way: see News and events.</div>`; moreW.hidden = true; return; }
   let all = false;
   const card = (n,i) => `<article class="lc">
       <button class="lc-img" type="button" data-id="${n.id}" aria-label="Read about ${esc(n.title)}">${n.photos[0]?`<img src="${n.photos[0]}" alt="${esc(n.caption||n.title)}" loading="lazy" onerror="this.remove()">`:""}<span class="lc-fb"><img src="${logoW}" alt=""></span><span class="st ${st[i][0]}">${st[i][1]}</span></button>
@@ -1039,11 +1047,11 @@ function renderSettings(){
 function showCheck(){
   const on = location.protocol === "file:" || /[?&]check/.test(location.search);
   if (!on) return;
-  const missing = [["settings.js",M.settings],["partners.js",M.partners],["news_events/news_events.js",M.items],["publications.js",M.publications]].filter(x=>!x[1]).map(x=>({file:x[0], msg:"could not be read (look for a missing comma or backtick)"}));
+  const missing = [["settings.js",M.settings],["partners.js",M.partners],["news_events/news_events.js",M.items],["secondments/secondments.js",M.secondments],["publications.js",M.publications]].filter(x=>!x[1]).map(x=>({file:x[0], msg:"could not be read (look for a missing comma or backtick)"}));
   const probs = [...missing, ...M.problems], box = document.getElementById("check");
   box.innerHTML = probs.length
     ? `<button type="button" onclick="this.parentNode.className=''">Close</button><strong>Check these content files:</strong><br>` + probs.map(p=>`<code>content/${esc(p.file)}</code>${p.line?` line ${p.line}`:""}: ${esc(p.msg)}`).join("<br>")
-    : `<button type="button" onclick="this.parentNode.className='ok'">Close</button>All content read correctly: ${ITEMS.length} news/events/secondments, ${(M.partners||[]).length} institutions, ${(M.publications||[]).length} publications.`;
+    : `<button type="button" onclick="this.parentNode.className='ok'">Close</button>All content read correctly: ${ITEMS.length} news/events, ${SECS.length} completed secondments, ${(M.partners||[]).length} institutions, ${(M.publications||[]).length} publications.`;
   box.className = probs.length ? "show" : "show ok";
 }
 
