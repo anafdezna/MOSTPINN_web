@@ -1,0 +1,18 @@
+  {
+    type:    `Event`,
+    title:   ``,
+    start:   ``,
+    end:     ``,
+    place:   ``,
+    who:     ``,
+    from:    ``,
+    to:      ``,
+    task:    ``,
+    photos:  [],
+    caption: ``,
+    link:    ``,
+    summary: ``,
+    text: `
+
+`,
+  },

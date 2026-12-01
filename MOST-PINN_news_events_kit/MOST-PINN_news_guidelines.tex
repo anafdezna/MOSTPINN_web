@@ -1,0 +1,185 @@
+% MOST-PINN - Instructions to announce news and upcoming events. Compile with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{xcolor,graphicx,fancyvrb,enumitem,booktabs,tabularx,array}
+\usepackage[most]{tcolorbox}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{0B2545}\definecolor{aqua}{HTML}{0B7F75}\definecolor{lime}{HTML}{C4EE3A}\definecolor{soft}{HTML}{EEF3F7}\definecolor{alert}{HTML}{8A1C1C}
+\hypersetup{colorlinks,urlcolor=aqua,linkcolor=aqua}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{itemsep=3pt,topsep=3pt}
+\newcommand{\bt}{\texttt{\textasciigrave}}
+\newtcolorbox{codebox}{colback=soft,colframe=aqua,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt}
+\newtcolorbox{warn}{colback=alert!6,colframe=alert,boxrule=0.6pt,leftrule=4pt,arc=1pt}
+\newtcolorbox{tip}{colback=lime!20,colframe=navy,boxrule=0.6pt,leftrule=4pt,arc=1pt}
+\newtcolorbox{step}[1]{colback=white,colframe=navy,boxrule=0.6pt,arc=2pt,title={\bfseries #1},fonttitle=\large,coltitle=white,colbacktitle=navy}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=navy,colframe=navy,arc=0pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+\color{white}{\color{lime}\bfseries MOST-PINN · Marie Skłodowska-Curie Staff Exchanges}\par\smallskip
+{\fontsize{22}{26}\selectfont\bfseries How to announce an event or news}\par\smallskip
+Workshops, Fortnights, conferences, seminars, outreach activities, upcoming secondments\dots\ Your announcement will be published on the project website. It takes about 10 minutes.
+\end{tcolorbox}
+
+\section*{When and what to send}
+Send it \textbf{as soon as the dates are fixed}, ideally at least \textbf{two weeks before} the activity starts. Send \textbf{one e-mail} to
+\textbf{\href{mailto:afernandez@bcamath.org}{afernandez@bcamath.org}} with:
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{Subject:} \texttt{MOST-PINN news - Short title}
+  \item \textbf{The file \texttt{news\_item.txt} filled in}, attached (it comes with these instructions). Please do not paste it into Word.
+  \item \textbf{Optional: 1 to 3 images} attached (JPG or PNG): a poster, a photo of the venue, a logo\dots\ Landscape if possible, ideally less than 2~MB each.
+\end{enumerate}
+
+\begin{warn}\textbf{Images:} use only images you are allowed to publish, and make sure that everybody who appears in a photo agrees to its publication.\end{warn}
+
+\begin{step}{Step 1 · Name your images (only if you send any)}
+Rename each image as \texttt{YYYY-MM-DD\_short-name\_1.jpg}, \texttt{\dots\_2.jpg}, using the \textbf{start date} of the activity, a short name in lowercase without accents or spaces, and a number.
+
+Example: \texttt{2027-04-19\_fortnight-turin\_1.jpg}
+\end{step}
+
+\begin{step}{Step 2 · Fill in \texttt{news\_item.txt}}
+Open the file with a plain-text editor (Notepad on Windows, TextEdit on Mac, or any code editor) and write your information \textbf{between the two backticks} \bt\ \bt\ of each line. This is the file:
+
+\begin{codebox}
+\begin{Verbatim}[fontsize=\footnotesize]
+  {
+    type:    `Event`,
+    title:   ``,
+    start:   ``,
+    end:     ``,
+    place:   ``,
+    who:     ``,
+    from:    ``,
+    to:      ``,
+    task:    ``,
+    photos:  [],
+    caption: ``,
+    link:    ``,
+    summary: ``,
+    text: `
+
+`,
+  },
+\end{Verbatim}
+\end{codebox}
+\end{step}
+
+\section*{What goes in each field}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabularx}{\linewidth}{>{\ttfamily\bfseries}p{1.6cm}X>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+\normalfont\bfseries Field & What to write & Example\\
+\midrule
+type    & One of: \texttt{Event}, \texttt{Workshop}, \texttt{Fortnight}, \texttt{Conference}, \texttt{Seminar}, \texttt{Outreach}, \texttt{Secondment}, \texttt{News}. & \texttt{Workshop}\\
+title   & One sentence, in English. & \texttt{Training workshop on HPC for offshore energy}\\
+start   & First day, \textbf{YYYY-MM-DD}. & \texttt{2027-04-19}\\
+end     & Last day, \textbf{YYYY-MM-DD}. Empty if it lasts one day. & \texttt{2027-04-20}\\
+place   & City and country, or \texttt{Online}. For a secondment: the host city. & \texttt{Turin, Italy}\\
+\midrule
+\multicolumn{3}{l}{\normalfont\itshape Only for upcoming secondments (leave them empty \bt\bt\ for other types):}\\
+who     & Name(s) and home institution in brackets. & \texttt{David Pardo (UPV/EHU)}\\
+from    & Acronym of the home institution. & \texttt{UPV/EHU}\\
+to      & Acronym of the host institution. & \texttt{PUCV}\\
+\midrule
+task    & Task or work package of the project (optional). & \texttt{T3.2}\\
+photos  & Names of the attached images, each one between backticks and separated by commas. Leave \texttt{[]} if you send none. & \texttt{[\bt 2027-04-19\_fortnight-turin\_1.jpg\bt ]}\\
+caption & Short description of the images (optional). & \texttt{Politecnico di Torino}\\
+link    & Web page with the programme or the registration (optional). & \texttt{https://...}\\
+summary & One or two sentences: what, when, where, for whom. & \\
+text    & 80--250 words: programme, speakers, how to attend or register. Write it \textbf{between the two empty lines}, and leave an empty line between paragraphs. & \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\section*{Five rules}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item Write \textbf{only between the backticks} \bt\ \bt. Do not delete the backticks, the commas at the end of the lines, or the field names.
+  \item Do \textbf{not} use the backtick character \bt\ inside your texts. Use normal quotes " " or ' ' instead.
+  \item Dates always as \textbf{YYYY-MM-DD} (e.g. \texttt{2027-03-15}).
+  \item Write in \textbf{English}.
+  \item Optional fields can stay empty: \bt\bt.
+\end{enumerate}
+
+\begin{tip}\textbf{On the website,} your announcement appears under \textbf{``Upcoming and in progress''} until its end date has passed, and then moves automatically to \textbf{``Latest''}. The next event is also highlighted in the ``Project at a glance'' panel.\end{tip}
+
+\section*{Checklist before sending}
+\begin{tcolorbox}[colback=soft,colframe=navy,boxrule=0.6pt,arc=2pt]
+\begin{itemize}[label=$\square$]
+  \item The fields are filled in between the backticks (optional ones may stay empty).
+  \item Dates are written as YYYY-MM-DD.
+  \item If you attach images, their names in \texttt{photos} are exactly the names of the files.
+  \item The e-mail has the subject \texttt{MOST-PINN news - Short title} and the file \texttt{news\_item.txt} attached.
+\end{itemize}
+\end{tcolorbox}
+
+
+\section*{Example 1 · A workshop}
+\begin{codebox}
+\begin{Verbatim}[fontsize=\footnotesize]
+  {
+    type:    `Workshop`,
+    title:   `Training workshop on HPC for offshore renewable energy`,
+    start:   `2027-04-19`,
+    end:     `2027-04-20`,
+    place:   `Turin, Italy`,
+    who:     ``,
+    from:    ``,
+    to:      ``,
+    task:    ``,
+    photos:  [`2027-04-19_hpc-workshop_1.jpg`],
+    caption: `Politecnico di Torino`,
+    link:    `https://www.example.org/registration`,
+    summary: `Two-day training workshop of the 1st MOST-PINN Fortnight,
+              open to about 50 participants.`,
+    text: `
+The workshop introduces high-performance computing for offshore
+renewable energy challenges, with lectures and hands-on sessions.
+
+Participation is free. Please register through the link above.
+`,
+  },
+\end{Verbatim}
+\end{codebox}
+
+\section*{Example 2 · An upcoming secondment}
+\begin{codebox}
+\begin{Verbatim}[fontsize=\footnotesize]
+  {
+    type:    `Secondment`,
+    title:   `Name Surname starts a secondment at PUCV in Chile`,
+    start:   `2027-02-01`,
+    end:     `2027-03-15`,
+    place:   `Valparaíso`,
+    who:     `Name Surname (UPV/EHU)`,
+    from:    `UPV/EHU`,
+    to:      `PUCV`,
+    task:    `T3.2`,
+    photos:  [],
+    caption: ``,
+    link:    ``,
+    summary: `Name Surname will spend six weeks at the Institute of
+              Mathematics of PUCV to work on neural stabilisation.`,
+    text: `
+Write here the purpose of the stay and the team that will host you.
+`,
+  },
+\end{Verbatim}
+\end{codebox}
+{\small (In the examples, the summary is split into two lines only to fit the page. In your file, write each field on a single line, except \texttt{text}. The dates and the link are only examples.)}
+
+\begin{tip}\textbf{Secondments:} this kit is for \emph{announcing} a secondment before it starts. When the secondment has \textbf{finished}, please use the \textbf{secondment kit} to send your final report.\end{tip}
+
+
+
+Thank you! For any question: \href{mailto:afernandez@bcamath.org}{afernandez@bcamath.org} (WP5, BCAM).
+
+\vfill
+{\footnotesize\color{gray} MOST-PINN has received funding from the European Union's Horizon Europe programme under the Marie Skłodowska-Curie grant agreement No.~101342459.}
+\end{document}
