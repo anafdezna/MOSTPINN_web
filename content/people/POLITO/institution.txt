@@ -1,0 +1,11 @@
+# MOST-PINN - INSTITUTION
+# Edit the text after each colon. Keep the field names.
+Acronym: POLITO
+Name: Politecnico di Torino
+City: Turin
+Country: Italy
+Type: Beneficiary
+Coordinator: yes
+Website: https://www.polito.it
+Order: 1
+Role in project: Project coordinator. Leads WP6 (management).

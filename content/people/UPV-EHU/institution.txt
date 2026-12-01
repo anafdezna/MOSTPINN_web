@@ -1,0 +1,11 @@
+# MOST-PINN - INSTITUTION
+# Edit the text after each colon. Keep the field names.
+Acronym: UPV/EHU
+Name: University of the Basque Country
+City: Leioa
+Country: Spain
+Type: Beneficiary
+Coordinator: no
+Website: https://www.ehu.eus
+Order: 4
+Role in project: Leads WP3 (PINNs for forward and inverse problems).

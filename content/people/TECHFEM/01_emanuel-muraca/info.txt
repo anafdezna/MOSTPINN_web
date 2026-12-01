@@ -1,0 +1,7 @@
+# MOST-PINN - PERSON
+# Role: write "Principal investigator" or "Team member".
+Name: Emanuel Muraca
+Role: Principal investigator
+Position: R&D – Innovation BU Director
+Email: e.muraca@techfem.it
+Description: Engineering company with over forty years in the energy sector, including offshore design.

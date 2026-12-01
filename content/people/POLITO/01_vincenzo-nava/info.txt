@@ -1,0 +1,7 @@
+# MOST-PINN - PERSON
+# Role: write "Principal investigator" or "Team member".
+Name: Vincenzo Nava
+Role: Principal investigator
+Position: Associate Professor, DIATI
+Email: vincenzo.nava@polito.it
+Description: Expert in offshore renewable energy and applications of AI, with 12 years at TECNALIA and BCAM before joining POLITO.

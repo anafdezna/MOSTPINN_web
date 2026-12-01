@@ -1,0 +1,29 @@
+# =====================================================================
+#  MOST-PINN - SECONDMENT REPORT
+# ---------------------------------------------------------------------
+#  Please fill in this file in ENGLISH and send it back in a folder
+#  together with 1 to 3 photos (JPG or PNG, landscape if possible).
+#
+#  RULES
+#  - Write after each colon ( : ). Do not change the field names.
+#  - Dates: YYYY-MM-DD   (example: 2027-03-15)
+#  - Each field goes on ONE line.
+#  - Lines starting with # are instructions and are ignored.
+#  - The full text goes BELOW the line with three dashes (---).
+# =====================================================================
+
+Name: Name Surname
+Home institution: POLITO
+Host institution: BCAM
+Host city: Bilbao
+Start date: YYYY-MM-DD
+End date: YYYY-MM-DD
+Task: T1.1
+Title: One-sentence title of the secondment
+Summary: One or two sentences that summarise the stay. They appear on the card.
+Photo caption: Short description of the photo (optional)
+---
+Write here the description of the work done during the secondment
+(150-300 words): objectives, people you worked with and main outcomes.
+
+Leave an empty line between paragraphs.

@@ -1,0 +1,11 @@
+# MOST-PINN - INSTITUTION
+# Edit the text after each colon. Keep the field names.
+Acronym: UNAL
+Name: Universidad Nacional de Colombia
+City: 
+Country: Colombia
+Type: Associated partner
+Coordinator: no
+Website: https://unal.edu.co
+Order: 9
+Role in project: Leads task T3.1.

@@ -1,0 +1,11 @@
+# MOST-PINN - INSTITUTION
+# Edit the text after each colon. Keep the field names.
+Acronym: BCAM
+Name: Basque Center for Applied Mathematics
+City: Bilbao
+Country: Spain
+Type: Beneficiary
+Coordinator: no
+Website: https://www.bcamath.org
+Order: 6
+Role in project: Leads WP5 (communication, exploitation and dissemination).

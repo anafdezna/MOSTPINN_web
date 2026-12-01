@@ -1,0 +1,7 @@
+# MOST-PINN - PERSON
+# Role: write "Principal investigator" or "Team member".
+Name: Matteo Croci
+Role: Team member
+Position: Ikerbasque Research Fellow, uncertainty quantification
+Email: 
+Description: 

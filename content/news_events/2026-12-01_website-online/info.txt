@@ -1,0 +1,12 @@
+Type: News
+Title: The MOST-PINN website is online
+Start date: 2026-12-01
+End date:
+Place:
+Link:
+Summary: The new website of MOST-PINN will report the secondments, events and results of the network.
+Photo caption:
+---
+MOST-PINN, Monitoring Offshore Structures using Physics-Informed Neural Networks, is a Marie Skłodowska-Curie Staff Exchanges project bringing together ten institutions from Europe and Latin America.
+
+This website will report the research stays, Fortnight events, workshops and results of the network.

@@ -1,0 +1,7 @@
+# MOST-PINN - PERSON
+# Role: write "Principal investigator" or "Team member".
+Name: David Modesto
+Role: Principal investigator
+Position: Research Scientist
+Email: david.modesto@bsc.es
+Description: Technical coordinator of the Dual-use Technologies group at BSC, leading its Artificial Intelligence line.

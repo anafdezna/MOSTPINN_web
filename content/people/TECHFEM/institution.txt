@@ -1,0 +1,11 @@
+# MOST-PINN - INSTITUTION
+# Edit the text after each colon. Keep the field names.
+Acronym: TECHFEM
+Name: Techfem S.p.A.
+City: Fano
+Country: Italy
+Type: Beneficiary
+Coordinator: no
+Website: https://www.techfem.com/en/
+Order: 7
+Role in project: Industrial partner. Leads tasks T1.1 and T1.4.

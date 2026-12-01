@@ -1,0 +1,7 @@
+# MOST-PINN - PERSON
+# Role: write "Principal investigator" or "Team member".
+Name: Francisco Chinesta
+Role: Principal investigator
+Position: Professor of Computational Physics
+Email: francisco.chinesta@ensam.eu
+Description: Model order reduction and physics-informed machine learning, combined in the Hybrid Twin concept.

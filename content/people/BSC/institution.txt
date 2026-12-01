@@ -1,0 +1,11 @@
+# MOST-PINN - INSTITUTION
+# Edit the text after each colon. Keep the field names.
+Acronym: BSC
+Name: Barcelona Supercomputing Center
+City: Barcelona
+Country: Spain
+Type: Beneficiary
+Coordinator: no
+Website: https://www.bsc.es
+Order: 3
+Role in project: Leads WP2 (real-time adaptive control).

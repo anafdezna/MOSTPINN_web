@@ -1,0 +1,11 @@
+# MOST-PINN - INSTITUTION
+# Edit the text after each colon. Keep the field names.
+Acronym: ENSAM
+Name: Arts et Métiers (ENSAM)
+City: Paris
+Country: France
+Type: Beneficiary
+Coordinator: no
+Website: https://artsetmetiers.fr
+Order: 2
+Role in project: Leads WP1 (SHM assessment of ORE structures).

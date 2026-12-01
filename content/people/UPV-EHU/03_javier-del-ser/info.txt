@@ -1,0 +1,7 @@
+# MOST-PINN - PERSON
+# Role: write "Principal investigator" or "Team member".
+Name: Javier Del Ser
+Role: Team member
+Position: Distinguished Research Scientist, AI
+Email: 
+Description: 

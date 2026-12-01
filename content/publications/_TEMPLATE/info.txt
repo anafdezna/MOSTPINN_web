@@ -1,0 +1,8 @@
+# MOST-PINN - PUBLICATION
+# Folder name: YEAR_first-author_short-title (example: 2027_fernandez_gmm-autoencoder)
+# One publication per folder. Lines starting with # are ignored.
+Year: 2027
+Authors: A. Author, B. Author, C. Author
+Title: Title of the paper
+Venue: Journal name, volume, pages
+Link: https://doi.org/...

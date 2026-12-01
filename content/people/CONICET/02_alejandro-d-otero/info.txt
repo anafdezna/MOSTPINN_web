@@ -1,0 +1,7 @@
+# MOST-PINN - PERSON
+# Role: write "Principal investigator" or "Team member".
+Name: Alejandro D. Otero
+Role: Team member
+Position: Researcher, University of Buenos Aires
+Email: 
+Description: 

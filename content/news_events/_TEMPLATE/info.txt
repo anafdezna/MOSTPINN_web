@@ -1,0 +1,24 @@
+# =====================================================================
+#  MOST-PINN - NEWS OR EVENT
+# ---------------------------------------------------------------------
+#  Folder name: YYYY-MM-DD_short-name   (example: 2027-04-19_fortnight-turin)
+#  Put the photos (JPG or PNG) in the same folder. The first one, in
+#  alphabetical order, is the cover photo.
+#
+#  Type: News, Event, Workshop, Conference, Fortnight, Meeting or Outreach
+#  Dates: YYYY-MM-DD. "End date" is optional. The website shows the item
+#  under "Upcoming" until its end date (or start date) has passed, and
+#  then automatically moves it to "Past".
+#  Lines starting with # are ignored. The full text goes below ---.
+# =====================================================================
+
+Type: Event
+Title: Title in English
+Start date: YYYY-MM-DD
+End date: YYYY-MM-DD
+Place: City, Country
+Link:
+Summary: One or two sentences. They appear on the card.
+Photo caption:
+---
+Full text. Leave an empty line between paragraphs.

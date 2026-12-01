@@ -1,0 +1,12 @@
+# MOST-PINN - PERSON
+# Copy this folder inside the folder of the institution (for example
+# content/people/BCAM/) and rename it with a number and the name:
+#   05_name-surname
+# The number sets the order inside the team. Put the photo in the same
+# folder (photo.jpg, square or portrait). Lines starting with # are ignored.
+# Role: write "Principal investigator" or "Team member".
+Name: Name Surname
+Role: Team member
+Position: PhD candidate
+Email:
+Description:

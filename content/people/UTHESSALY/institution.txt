@@ -1,0 +1,11 @@
+# MOST-PINN - INSTITUTION
+# Edit the text after each colon. Keep the field names.
+Acronym: UTHESSALY
+Name: University of Thessaly
+City: Volos
+Country: Greece
+Type: Beneficiary
+Coordinator: no
+Website: https://www.uth.gr
+Order: 5
+Role in project: Leads WP4 (uncertainty treatment and explainability).

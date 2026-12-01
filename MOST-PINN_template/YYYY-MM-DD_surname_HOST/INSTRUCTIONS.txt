@@ -1,0 +1,18 @@
+MOST-PINN - HOW TO REPORT YOUR SECONDMENT
+=========================================
+
+At the end of your secondment, please send to the WP5 team (BCAM) one folder named
+
+    YYYY-MM-DD_surname_HOST
+
+(start date, your surname and the host institution, for example 2027-01-10_munoz_ENSAM)
+containing:
+
+  1. info.txt   - the attached form, filled in (in English).
+  2. 1 to 3 photos (JPG or PNG). Please make sure that everybody who appears
+     in the photos agrees to their publication on the project website.
+
+The text can be edited with any plain-text editor (Notepad, TextEdit in plain-text
+mode, VS Code...). Do not use Word.
+
+Thank you!

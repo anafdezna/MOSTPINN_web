@@ -1,0 +1,7 @@
+# MOST-PINN - PERSON
+# Role: write "Principal investigator" or "Team member".
+Name: David Pardo
+Role: Principal investigator
+Position: Ikerbasque Research Professor
+Email: dzubiaur@gmail.com
+Description: Numerical methods and deep learning for forward and inverse problems governed by PDEs.

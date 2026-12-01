@@ -1,0 +1,11 @@
+# MOST-PINN - INSTITUTION
+# Edit the text after each colon. Keep the field names.
+Acronym: PUCV
+Name: Pontificia Universidad Católica de Valparaíso
+City: Valparaíso
+Country: Chile
+Type: Associated partner
+Coordinator: no
+Website: https://www.pucv.cl
+Order: 10
+Role in project: Leads task T3.2.

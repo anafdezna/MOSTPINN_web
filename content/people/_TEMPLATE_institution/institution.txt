@@ -1,0 +1,13 @@
+# MOST-PINN - INSTITUTION
+# Only needed if a new institution joins. Create a folder with its acronym
+# in content/people/ and put this file inside it.
+# Type: "Beneficiary" or "Associated partner". Order: position in the list.
+Acronym: ACRONYM
+Name: Full name of the institution
+City: City
+Country: Country
+Type: Beneficiary
+Coordinator: no
+Website: https://
+Order: 11
+Role in project: Leads task T0.0.

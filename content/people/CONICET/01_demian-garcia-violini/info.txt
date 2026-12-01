@@ -1,0 +1,7 @@
+# MOST-PINN - PERSON
+# Role: write "Principal investigator" or "Team member".
+Name: Demian García-Violini
+Role: Principal investigator
+Position: Researcher, University of Quilmes
+Email: ddgv83@gmail.com
+Description: Control systems and control of wave energy converters.

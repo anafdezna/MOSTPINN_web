@@ -1,0 +1,7 @@
+# MOST-PINN - PERSON
+# Role: write "Principal investigator" or "Team member".
+Name: Giorgia Longhini
+Role: Team member
+Position: Offshore Renewable Energy Engineering Director
+Email: 
+Description: 

@@ -1,0 +1,6 @@
+# MOST-PINN - GENERAL SETTINGS
+# Project start date (YYYY-MM-DD). The "Month X of 48" counter, the
+# "Today" marker of the work plan and the progress bar use this date.
+# >>> CONFIRM WITH THE GRANT AGREEMENT <<<
+Project start: 2026-11-01
+Duration months: 48
