@@ -78,7 +78,7 @@ MOSTPINN.partners = [
     note: `Deep learning for structural health monitoring of bridges and offshore wind energy systems.`,
     team: [
       { name: `Matteo Croci`, role: `Ikerbasque Research Fellow, uncertainty quantification`, photo: `` },
-      { name: `Pablo Herrera`, role: `Researcher`, photo: `` },
+      { name: `Pablo Herrera`, role: `Researcher`, photo: `pherrera.png` },
     ],
   },
   {
