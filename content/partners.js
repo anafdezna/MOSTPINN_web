@@ -56,7 +56,7 @@ MOSTPINN.partners = [
     note: `Numerical methods and deep learning for forward and inverse problems governed by PDEs.`,
     team: [
       { name: `Judit Muñoz-Matute`, role: `Ramón y Cajal and Ikerbasque Research Fellow`, photo: `` },
-      { name: `Carlos Uriarte`,     role: `Researcher`,                                    photo: `uriarte.jpg` },
+      { name: `Carlos Uriarte`,     role: `Postdoctoral Researcher`,                                    photo: `uriarte.jpg` },
     ],
   },
 
@@ -78,7 +78,7 @@ MOSTPINN.partners = [
     note: `Deep learning for structural health monitoring of bridges and offshore wind energy systems.`,
     team: [
       { name: `Matteo Croci`, role: `Ikerbasque Research Fellow, uncertainty quantification`, photo: `` },
-      { name: `Pablo Herrera`, role: `Researcher`, photo: `pherrera.png` },
+      { name: `Pablo Herrera`, role: `Postdoctoral researcher`, photo: `pherrera.png` },
     ],
   },
   {
