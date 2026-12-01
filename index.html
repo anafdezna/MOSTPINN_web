@@ -314,6 +314,58 @@ footer ul{list-style:none; margin:0; padding:0}
 .eu p{font-size:13px; margin:0; max-width:95ch}
 @media (max-width:860px){ .foot{grid-template-columns:1fr} .eu{flex-direction:column; align-items:flex-start} }
 
+
+/* ---------- about: use cases, showcase ---------- */
+.cases{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:36px}
+.case{background:var(--bg); border:1px solid var(--line); border-top:3px solid var(--aqua); padding:22px 24px}
+.case-k{font-size:13px; font-weight:700; color:var(--aqua-ink)}
+.case h3{font-size:19px; margin:6px 0 8px}
+.case p{color:var(--muted); margin:0 0 14px; font-size:15.5px}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chips span{font-size:13px; font-weight:600; background:var(--navy); color:#fff; padding:4px 10px; border-radius:20px}
+.showcase{background:var(--navy); color:#fff; border-radius:6px; padding:30px 30px 22px; position:relative; overflow:hidden}
+.showcase::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:linear-gradient(90deg,var(--aqua),var(--lime))}
+.show-head{max-width:760px; margin-bottom:22px}
+.show-head h3{font-family:var(--serif); font-size:clamp(21px,2.4vw,27px); font-weight:700}
+.show-head p{color:var(--on-dark-muted); margin:8px 0 0; font-size:15.5px}
+.steps3{display:grid; grid-template-columns:0.85fr 1.6fr 1fr; gap:18px; align-items:start}
+.fig{margin:0; background:var(--navy-2); border:1px solid rgba(255,255,255,.1); border-radius:4px; overflow:hidden; display:flex; flex-direction:column; height:100%}
+.fig-img{all:unset; display:flex; align-items:center; justify-content:center; background:#fff; height:230px; padding:10px; cursor:zoom-in; box-sizing:border-box}
+.fig-img:focus-visible{outline:2px solid var(--lime); outline-offset:-2px}
+.fig-img img{max-height:100%; max-width:100%; object-fit:contain}
+.fig figcaption{padding:14px 16px 16px; font-size:14px; color:var(--on-dark-muted); line-height:1.5}
+.fig figcaption b{display:flex; align-items:center; gap:8px; color:#fff; font-size:15.5px; margin-bottom:4px}
+.fig .n{display:inline-flex; width:24px; height:24px; border-radius:50%; background:var(--lime); color:var(--lime-ink); font-size:13px; font-weight:700; align-items:center; justify-content:center}
+.source{font-size:12.5px; color:var(--on-dark-muted); margin:18px 0 0}
+.source a{color:var(--aqua)}
+.policy{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:28px; font-size:13.5px}
+.policy span{color:var(--muted); margin-right:4px}
+.policy b{font-weight:600; border:1px solid var(--line); background:var(--soft); padding:4px 10px; border-radius:20px}
+@media (max-width:900px){ .cases{grid-template-columns:1fr} .steps3{grid-template-columns:1fr} .fig-img{height:auto; max-height:320px} .showcase{padding:24px 18px 18px} }
+dialog.zoom{width:min(1100px,calc(100vw - 32px)); background:#fff}
+dialog.zoom img{width:100%; height:auto; max-height:80vh; object-fit:contain; display:block}
+dialog.zoom .dlg-head{background:#fff; color:#14202C}
+
+/* ---------- secondment log ---------- */
+.sec-log{background:var(--bg); border:1px solid var(--line); border-top:3px solid var(--lime); padding:22px 24px; margin-bottom:32px}
+.log-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap}
+.log-head h3{font-family:var(--serif); font-size:22px; font-weight:700}
+.log-head p{margin:0; color:var(--muted); font-size:14px}
+.log-stats{display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 18px}
+.log-stats div{background:var(--soft); border-radius:4px; padding:10px 16px; min-width:120px}
+.log-stats b{display:block; font-family:var(--serif); font-size:28px; line-height:1.1; color:var(--text)}
+.log-stats span{font-size:13px; color:var(--muted)}
+table.log{width:100%; border-collapse:collapse; font-size:14.5px; min-width:640px}
+table.log th{text-align:left; font-size:13px; color:var(--muted); font-weight:600; padding:8px 10px; border-bottom:2px solid var(--line)}
+table.log td{padding:11px 10px; border-bottom:1px solid var(--line); vertical-align:middle}
+table.log td.who{font-weight:600}
+table.log .route{white-space:nowrap}
+table.log button{font:inherit; font-size:14px; font-weight:600; color:var(--link); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline}
+.st{display:inline-block; font-size:12px; font-weight:700; padding:2px 9px; border-radius:10px; white-space:nowrap}
+.st.done{background:#DCE3EA; color:#33404D}
+.st.now{background:var(--lime); color:var(--lime-ink)}
+.st.next{background:var(--aqua); color:#03302B}
+
 /* editor check banner (only when opened from the computer) */
 #check{display:none; position:fixed; left:16px; right:16px; bottom:16px; z-index:100; background:#8A1C1C; color:#fff; padding:14px 18px; border-radius:4px; font-size:14.5px; box-shadow:0 6px 24px rgba(0,0,0,.3)}
 #check.show{display:block}
@@ -422,27 +474,47 @@ footer ul{list-style:none; margin:0; padding:0}
 
 <section class="block" id="about">
   <div class="wrap">
-    <div class="sec-head"><h2>About the project</h2></div>
-    <div class="two">
-      <div class="prose">
-        <p class="callout">Main goal: to enhance the feasibility and reliability of offshore renewable energy technologies by developing mathematically founded, physics-informed deep learning algorithms for the real-time adaptive control of wave energy converters and the health monitoring of mooring lines of floating offshore wind platforms.</p>
-        <p>MOST-PINN is an international network of excellence comprising academic researchers in engineering, offshore renewable energy, computer science and applied mathematics, as well as scientists from industry. Aligned with the ERA strategic agenda on the green and digital transitions, it develops physics-informed neural networks (PINNs) for the offshore renewable energy sector.</p>
-        <p>Controlling wave energy converters requires solving the differential equations that model fluid dynamics and structural motion. Monitoring mooring lines requires solving an inverse problem: estimating degradation from platform displacements and fairlead tensions. PINNs, deep learning models that embed physical laws, can reduce data dependence and computational cost while giving physically consistent results. MOST-PINN extends them with rigorous mathematical foundations and uncertainty quantification to meet the real-time and reliability requirements of offshore applications.</p>
-        <p>The project contributes to UN Sustainable Development Goals 7 (affordable and clean energy) and 13 (climate action), and to the European Green Deal and REPowerEU.</p>
-      </div>
-      <div>
-        <div class="panel">
-          <h3>Use case 1: health monitoring of mooring lines in floating offshore wind turbines</h3>
-          <p class="muted">Early detection and classification of damage in mooring systems from indirect measurements, enabling preventive maintenance.</p>
-          <p class="kpi">Targets: accuracy, precision and F1 score above 0.98 for damage below 5%; at least one offshore inspection avoided per year; around 10% lower cost of energy of the mooring system.</p>
-        </div>
-        <div class="panel">
-          <h3>Use case 2: adaptive control of wave energy converters</h3>
-          <p class="muted">Prediction of device dynamics at least 5 seconds ahead, so that control parameters adapt to changing sea states and body dynamics.</p>
-          <p class="kpi">Targets: more than 15% higher energy production, more than 20% lower detrimental loads, around 15% lower levelised cost of energy.</p>
-        </div>
-      </div>
+    <div class="sec-head"><h2>About the project</h2>
+      <p>MOST-PINN brings engineers, applied mathematicians, computer scientists and industry together to develop physics-informed neural networks (PINNs): deep learning models that respect the physical laws of waves, floating bodies and mooring lines. They need less data, run in real time and give physically consistent answers.</p>
     </div>
+    <div class="cases">
+      <article class="case">
+        <div class="case-k">Use case 1 · WP1</div>
+        <h3>Health monitoring of mooring lines in floating offshore wind turbines</h3>
+        <p>Detect and classify damage early from the platform’s motions, to plan maintenance before failures.</p>
+        <div class="chips"><span>F1 score &gt; 0.98 at &lt; 5% damage</span><span>−1 inspection per year</span><span>−10% cost of energy</span></div>
+      </article>
+      <article class="case">
+        <div class="case-k">Use case 2 · WP2</div>
+        <h3>Adaptive control of wave energy converters</h3>
+        <p>Predict the device’s motion seconds ahead so the controller adapts to every sea state.</p>
+        <div class="chips"><span>+15% energy</span><span>−20% structural loads</span><span>−15% cost of energy</span></div>
+      </article>
+    </div>
+
+    <div class="showcase">
+      <div class="show-head">
+        <h3>Physics-informed AI for floating offshore wind, in three steps</h3>
+        <p>An example from the consortium’s previous research on which MOST-PINN builds: finding damage in a mooring line from the motion of the platform.</p>
+      </div>
+      <div class="steps3">
+        <figure class="fig">
+          <button class="fig-img" type="button" data-full="assets/research-fowt.jpg"><img src="assets/research-fowt.jpg" alt="Drawing of a 5 MW floating offshore wind turbine on a semi-submersible platform held by mooring lines" loading="lazy"></button>
+          <figcaption><b><span class="n">1</span>The structure</b>A floating wind turbine held by three mooring lines. Damage in a line, such as marine growth or a displaced anchor, subtly changes how the platform moves.</figcaption>
+        </figure>
+        <figure class="fig wide">
+          <button class="fig-img" type="button" data-full="assets/research-model.jpg"><img src="assets/research-model.jpg" alt="Diagram of the neural network: an encoder maps measurements to a probability distribution of damage, and a physics-trained decoder reconstructs the measurements" loading="lazy"></button>
+          <figcaption><b><span class="n">2</span>The model</b>An encoder reads the platform’s motions and proposes possible damage states. A decoder that has learnt the physics checks that each one reproduces what the sensors measured.</figcaption>
+        </figure>
+        <figure class="fig">
+          <button class="fig-img" type="button" data-full="assets/research-result.jpg"><img src="assets/research-result.jpg" alt="Probability map of damage: two high-probability regions, one containing the true damage state and another containing the single answer of a deterministic network" loading="lazy"></button>
+          <figcaption><b><span class="n">3</span>The answer</b>Instead of a single guess, a probability map. Here it reveals two plausible damage states, one of them the true one, which a conventional network would have missed.</figcaption>
+        </figure>
+      </div>
+      <p class="source">Figures: A. Fernández-Navamuel, N. Gorostidi, D. Pardo, V. Nava, E. Chatzi, “Gaussian mixture autoencoder for uncertainty-aware damage identification in a floating offshore wind turbine”, <a href="https://wes.copernicus.org/articles/10/857/2025/" target="_blank" rel="noopener"><em>Wind Energy Science</em> 10, 857–885 (2025)</a>. Click a figure to enlarge it.</p>
+    </div>
+
+    <div class="policy"><span>Contributes to</span><b>UN SDG 7: affordable and clean energy</b><b>UN SDG 13: climate action</b><b>European Green Deal</b><b>REPowerEU</b></div>
   </div>
 </section>
 
@@ -490,6 +562,11 @@ footer ul{list-style:none; margin:0; padding:0}
       <div><b>26%</b><span>intersectoral, between academia and industry</span></div>
       <div><b>&gt;45%</b><span>of secondment resources for junior researchers</span></div>
       <div><b>&gt;40%</b><span>target participation of women among secondees</span></div>
+    </div>
+    <div class="sec-log">
+      <div class="log-head"><h3>Secondments carried out</h3><p>Updated automatically from the secondment news.</p></div>
+      <div class="log-stats" id="log-stats"></div>
+      <div class="scroll"><table class="log" id="log-table"></table></div>
     </div>
     <div class="two">
       <div class="prose">
@@ -788,6 +865,7 @@ list.addEventListener("click", e=>{ const b=e.target.closest("[data-id]"); if (b
 const dlg = document.getElementById("dlg");
 function openItem(id, push){
   const n = ALL.find(x=>x.id===id); if (!n) return;
+  dlg.className = "";
   const facts = [["Researcher",n.who],["Exchange",n.route],["Place",n.place],["Dates",clean(n.dates)||fmtRange(n.d,n.e)],["Task",n.task]].filter(f=>clean(f[1]));
   dlg.innerHTML = `<div class="dlg-head"><span class="pill ${n.kind==="events"?"":"aqua"}">${esc(n.type||"")}</span><button class="btn" type="button" id="dlg-close">Close</button></div>
     ${n.photos.length?`<figure class="dlg-gallery" style="margin:0">${n.photos.map(p=>`<img src="${esc(p)}" alt="${esc(n.caption||n.title)}" onerror="this.remove()">`).join("")}${n.caption?`<figcaption>${esc(n.caption)}</figcaption>`:""}</figure>`:""}
@@ -805,6 +883,35 @@ dlg.addEventListener("close", ()=>{ if (location.hash.startsWith("#news-")) hist
 dlg.addEventListener("click", e=>{ if (e.target===dlg) dlg.close(); });
 const fromHash = ()=>{ const h=location.hash.slice(1); if (h.startsWith("news-")) openItem(h.slice(5), false); };
 addEventListener("hashchange", fromHash);
+
+
+/* ---------- secondment log ---------- */
+function renderLog(){
+  const sec = ALL.filter(n => n.kind==="news" && /secondment/i.test(clean(n.type))).slice().sort((a,b)=>(b.d||0)-(a.d||0));
+  const statusOf = n => { const e = parseDate(n.end); if (n.d && n.d > today) return ["next","Upcoming"]; if (e && e < today) return ["done","Completed"]; return ["now","In progress"]; };
+  const host = n => { const r = clean(n.route); const m = r.split(/→|->/)[1]; return m ? m.split(",")[0].trim() : ""; };
+  const st = sec.map(statusOf);
+  const hosts = new Set(sec.map(host).filter(Boolean));
+  const days = sec.reduce((t,n)=>{ const e = parseDate(n.end); if (!n.d) return t; const stop = e && e < today ? e : today; return stop >= n.d ? t + Math.round((stop - n.d)/DAY) + 1 : t; }, 0);
+  document.getElementById("log-stats").innerHTML = [
+    [sec.length, "secondments"], [st.filter(x=>x[0]==="done").length, "completed"], [st.filter(x=>x[0]==="now").length, "in progress"], [hosts.size, "host institutions"], [days, "days on secondment so far"]
+  ].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+  const tbl = document.getElementById("log-table");
+  if (!sec.length){ tbl.outerHTML = `<div class="empty">The first secondments will appear here as soon as they are published in the news.</div>`; return; }
+  tbl.innerHTML = `<thead><tr><th>Researcher</th><th>Exchange</th><th>Dates</th><th>Task</th><th>Status</th><th></th></tr></thead><tbody>` +
+    sec.map((n,i)=>`<tr><td class="who">${esc(n.who||"")}</td><td class="route">${esc(n.route||"")}</td><td>${esc(clean(n.dates) || fmtRange(n.d, parseDate(n.end)))}</td><td>${esc(n.task||"–")}</td><td><span class="st ${st[i][0]}">${st[i][1]}</span></td><td><button type="button" data-id="${esc(n.id)}">Read more</button></td></tr>`).join("") + `</tbody>`;
+  tbl.addEventListener("click", e=>{ const b=e.target.closest("[data-id]"); if (b) openItem(b.dataset.id, true); });
+}
+
+/* ---------- enlarge research figures ---------- */
+document.querySelectorAll(".fig-img").forEach(b => b.addEventListener("click", () => {
+  const img = b.querySelector("img");
+  dlg.className = "zoom";
+  dlg.innerHTML = `<div class="dlg-head"><span>${esc(b.closest("figure").querySelector("b").textContent.replace(/^\d/,""))}</span><button class="btn" type="button" id="dlg-close">Close</button></div><img src="${img.src}" alt="${esc(img.alt)}">`;
+  dlg.querySelector("#dlg-close").onclick = ()=>dlg.close();
+  dlg.showModal();
+}));
+dlg.addEventListener("close", ()=>{ dlg.className = ""; });
 
 /* ---------- publications ---------- */
 function renderPubs(){
@@ -872,7 +979,7 @@ loadAll().then(items => {
   const tl = buildTimeline(items);
   const nx = renderTimeline(tl);
   renderGlance(nx, items);
-  renderFilter(); renderNews(); fromHash();
+  renderFilter(); renderNews(); renderLog(); fromHash();
   showCheck();
 });
 

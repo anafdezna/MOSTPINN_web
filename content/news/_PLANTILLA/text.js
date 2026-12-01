@@ -1,5 +1,6 @@
 MOSTPINN.add({
   date:    `YYYY-MM-DD`,
+  end:     `YYYY-MM-DD`,                       // last day of the stay (YYYY-MM-DD)
   type:    `Secondment`,
   title:   `Write the title in English`,
   who:     `Name Surname (INSTITUTION)`,

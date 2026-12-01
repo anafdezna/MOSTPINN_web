@@ -1,5 +1,6 @@
 MOSTPINN.add({
   date:    `2026-12-02`,
+  end:     `2026-12-06`,
   type:    `Secondment`,
   title:   `Vincenzo Nava starts the work on mooring-line monitoring at BCAM`,
   who:     `Vincenzo Nava (POLITO)`,

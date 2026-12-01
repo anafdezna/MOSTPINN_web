@@ -1,5 +1,6 @@
 MOSTPINN.add({
   date:    `2026-12-01`,
+  end:     `2027-01-12`,
   type:    `Secondment`,
   title:   `Pablo Herrera starts a secondment at PUCV in Chile`,
   who:     `Pablo Herrera (BCAM)`,
