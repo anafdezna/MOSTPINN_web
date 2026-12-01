@@ -72,7 +72,7 @@ This is the first research stay of MOST-PINN.
     from:    `BCAM`,
     to:      `PUCV`,
     task:    ``,
-    photos:  [`logo_IMA_PUCV.png`],
+    photos:  [`logo_IMA_PUCV.jpg`],
     caption: ``,
     link:    ``,
     summary: `Pablo Herrera, researcher at BCAM, spends six weeks at the Institute of Mathematics of the Pontificia Universidad Católica de Valparaíso, one of the associated partners of MOST-PINN.`,
