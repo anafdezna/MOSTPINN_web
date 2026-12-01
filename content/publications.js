@@ -1,9 +1,6 @@
-/* =====================================================================
-   MOST-PINN · PUBLICATIONS
-   To add one: copy the example block (without the // at the start of
-   each line), paste it inside the list and fill it in.
-   ===================================================================== */
-
+/* MOST-PINN · PUBLICATIONS
+   To add one, copy the example block, remove the // at the start of each
+   line, and fill it in. Newest publications are shown first (by year). */
 MOSTPINN.publications = [
 
   // {

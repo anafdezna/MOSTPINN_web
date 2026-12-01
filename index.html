@@ -668,13 +668,12 @@ h3.sub{font-family:var(--serif); font-size:21px; font-weight:700; margin:34px 0 
 </section>
 <section class="block soft" id="news">
   <div class="wrap">
-    <div class="news-tools">
-      <div class="sec-head" style="margin:0"><h2>News and events</h2><p>Announcements, workshops, Fortnights and other activities of the MOST-PINN network.</p></div>
-      <div class="filter" id="filter" role="group" aria-label="Filter by type"></div>
+    <div class="sec-head"><h2>News and events</h2><p>What is going on in the MOST-PINN network: announcements, events and secondments.</p></div>
+    <div id="up-wrap" hidden>
+      <h3 class="sub"><span class="pill">Upcoming and in progress</span></h3>
+      <div class="news-list" id="up-list"></div>
     </div>
-    <h3 class="sub"><span class="pill">Upcoming</span></h3>
-    <div class="news-list" id="up-list"><div class="empty">Loading…</div></div>
-    <h3 class="sub"><span class="pill grey">News and past events</span></h3>
+    <h3 class="sub"><span class="pill grey">Latest</span></h3>
     <div class="news-list" id="news-list"><div class="empty">Loading…</div></div>
     <div class="more-wrap" id="more-wrap" hidden><button class="btn" id="more">Show all</button></div>
   </div>
@@ -746,7 +745,7 @@ h3.sub{font-family:var(--serif); font-size:21px; font-weight:700; margin:34px 0 
       <div><b>&gt;40%</b><span>target participation of women among secondees</span></div>
     </div>
     <div class="sec-log">
-      <div class="log-head"><h3>Secondments carried out</h3><p>Newest first. Updated automatically.</p></div>
+      <div class="log-head"><h3>Secondments carried out</h3><p>Newest first. Taken automatically from “News and events”.</p></div>
       <div class="log-stats" id="log-stats"></div>
       <div class="log-cards" id="log-cards"></div>
       <div class="more-wrap" id="log-more-wrap" hidden><button class="btn" type="button" id="log-more">Show all secondments</button></div>
@@ -833,23 +832,31 @@ h3.sub{font-family:var(--serif); font-size:21px; font-weight:700; margin:34px 0 
 <button id="totop" type="button" aria-label="Back to top" title="Back to top">↑</button>
 
 <!-- =====================================================================
-     The content of this page is read from the folders inside "content".
-     To update the website, add or edit folders there: this file does not
-     need to be changed.
+     CONTENT FILES. Everything that changes lives in the "content" folder:
+       content/settings.js                   project start date
+       content/partners.js                   consortium (institutions, PIs, teams)
+       content/people/                       photos of the people
+       content/news_events/news_events.js    news, events and secondments
+       content/news_events/photos/           photos of news, events and secondments
+       content/publications.js               publications
+     This page does not need to be edited to update the content.
      ===================================================================== -->
 <script>
-/* Repository that holds the website. Only change it if the repository is renamed or moved. */
-window.MOSTPINN_REPO = { owner: "anafdezna", repo: "MOSTPINN_web", branch: "main" };
+window.MOSTPINN = { problems: [] };
+window.addEventListener("error", e => { if (e.filename && /content\//.test(e.filename)) MOSTPINN.problems.push({file: e.filename.split("content/").pop(), msg: e.message, line: e.lineno}); });
 </script>
+<script src="content/settings.js"></script>
+<script src="content/partners.js"></script>
+<script src="content/news_events/news_events.js"></script>
+<script src="content/publications.js"></script>
 <script>
 (function(){
-const REPO = window.MOSTPINN_REPO || {};
+const M = window.MOSTPINN, S = M.settings || {};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clean = s => String(s ?? "").trim();
 const paras = s => esc(clean(s)).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\n/g,"<br>")}</p>`).join("");
+const asset = p => (window.MOSTPINN_ASSETS && window.MOSTPINN_ASSETS[p]) || p;   // used only by the single-file preview
 const DAY = 864e5;
-const IMG = /\.(jpe?g|png|webp|gif)$/i;
-const problems = [];
 function parseDate(d){
   d = clean(d); if (!d || /[YMD]{2}/.test(d)) return null;
   let m = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); if (m) return new Date(+m[1], +m[2]-1, +m[3]);
@@ -860,149 +867,65 @@ const fmt = (d, o={day:"numeric",month:"long",year:"numeric"}) => d ? d.toLocale
 const fmtRange = (a,b) => !a ? "" : (!b || +a===+b) ? fmt(a) : (a.getMonth()===b.getMonth() && a.getFullYear()===b.getFullYear()) ? `${a.getDate()}–${fmt(b)}` : (a.getFullYear()===b.getFullYear() ? `${fmt(a,{day:"numeric",month:"long"})} – ${fmt(b)}` : `${fmt(a)} – ${fmt(b)}`);
 const slug = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const today = new Date(); today.setHours(0,0,0,0);
+const logoW = asset("assets/logo-most-pinn-white.png");
 
-/* ---------- read the "Field: value" text files ---------- */
-const keyOf = k => k.toLowerCase().replace(/\(.*?\)/g,"").replace(/[^a-z0-9]/g,"");
-function parseInfo(txt){
-  const lines = txt.replace(/^\uFEFF/,"").replace(/\r/g,"").split("\n"); const o = {}; let i = 0;
-  for (; i < lines.length; i++){
-    const l = lines[i];
-    if (/^\s*-{3,}\s*$/.test(l)){ i++; break; }
-    if (/^\s*#/.test(l) || !l.trim()) continue;
-    const m = l.match(/^\s*([^:]+?)\s*:\s*(.*)$/); if (m) o[keyOf(m[1])] = m[2].trim();
-  }
-  o.text = i < lines.length ? lines.slice(i).join("\n").trim() : "";
+/* ---------- news, events and secondments (one list) ---------- */
+const ITEMS = (M.items || []).map((n, i) => {
+  const o = Object.assign({}, n);
+  o.d = parseDate(o.start); o.e = parseDate(o.end) || o.d;
+  o.id = slug((clean(o.start) || "item") + "-" + o.title).slice(0, 80) || "item-" + i;
+  o.photos = (Array.isArray(o.photos) ? o.photos : [o.photos]).map(clean).filter(Boolean).map(p => /^(https?:|data:)/.test(p) ? p : asset("content/news_events/photos/" + p));
+  o.isSec = /secondment/i.test(clean(o.type));
+  if (!clean(o.title)) M.problems.push({file:"news_events/news_events.js", msg:`item ${i+1} has no title`});
+  if (!o.d) M.problems.push({file:"news_events/news_events.js", msg:`"${clean(o.title)}": start date "${clean(o.start)}" is not valid (use YYYY-MM-DD)`});
   return o;
-}
-
-/* ---------- list the files of the content folder ---------- */
-async function listFiles(){
-  try { const r = await fetch("content/manifest.json", {cache:"no-store"}); if (r.ok){ const j = await r.json(); if (j && j.files) return j.files; } } catch(e){}
-  const key = "mostpinn-tree-" + REPO.owner + "/" + REPO.repo;
-  try { const c = JSON.parse(sessionStorage.getItem(key) || "null"); if (c && Date.now() - c.t < 10*60*1000) return c.files; } catch(e){}
-  for (const br of [REPO.branch || "main", "master"]){
-    try {
-      const r = await fetch(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}/git/trees/${br}?recursive=1`);
-      if (!r.ok) continue;
-      const j = await r.json();
-      const files = (j.tree||[]).filter(t => t.type==="blob" && t.path.startsWith("content/")).map(t => t.path);
-      try { sessionStorage.setItem(key, JSON.stringify({t:Date.now(), files})); } catch(e){}
-      return files;
-    } catch(e){}
-  }
-  problems.push({file:"content/", msg:"the list of content folders could not be read (open the website from its internet address, not from a file on the computer)"});
-  return [];
-}
-const getText = p => fetch(p.split("/").map(encodeURIComponent).join("/"), {cache:"no-cache"}).then(r => r.ok ? r.text() : Promise.reject(r.status));
-const url = p => (window.MOSTPINN_ASSETS && window.MOSTPINN_ASSETS[p]) || p.split("/").map(encodeURIComponent).join("/");
-
-/* group "content/<area>/<folder>/<file>" by folder, skipping folders that start with _ */
-function folders(files, area){
-  const map = {};
-  for (const f of files){
-    const parts = f.split("/");
-    if (parts[1] !== area || parts.length !== 4 || parts[2].startsWith("_")) continue;
-    (map[parts[2]] = map[parts[2]] || []).push(f);
-  }
-  return map;
-}
-async function loadItems(files, area){
-  const map = folders(files, area), out = [];
-  await Promise.all(Object.entries(map).map(async ([folder, fs]) => {
-    const info = fs.find(f => /\/info\.txt$/i.test(f));
-    if (!info){ problems.push({file:`content/${area}/${folder}/`, msg:"this folder has no info.txt"}); return; }
-    try {
-      const o = parseInfo(await getText(info));
-      o.folder = folder; o.area = area; o.id = (area==="secondments"?"s-":"n-") + slug(folder);
-      o.photos = fs.filter(f => IMG.test(f)).sort().map(url);
-      o.d = parseDate(o.startdate); o.e = parseDate(o.enddate) || o.d;
-      if (!o.title) problems.push({file:info, msg:"Title is empty"});
-      if (!o.d) problems.push({file:info, msg:`Start date "${clean(o.startdate)}" is not valid (use YYYY-MM-DD)`});
-      if (o.enddate && !parseDate(o.enddate)) problems.push({file:info, msg:`End date "${clean(o.enddate)}" is not valid (use YYYY-MM-DD)`});
-      out.push(o);
-    } catch(e){ problems.push({file:info, msg:"could not be read"}); }
-  }));
-  return out;
-}
-async function loadPeople(files){
-  const insts = {};
-  for (const f of files){
-    const p = f.split("/"); if (p[1] !== "people" || p[2].startsWith("_")) continue;
-    const I = insts[p[2]] = insts[p[2]] || {folder:p[2], info:null, people:{}};
-    if (p.length === 4 && /^institution\.txt$/i.test(p[3])) I.info = f;
-    if (p.length === 5 && !p[3].startsWith("_")) (I.people[p[3]] = I.people[p[3]] || []).push(f);
-  }
-  const out = [];
-  await Promise.all(Object.values(insts).map(async I => {
-    if (!I.info){ problems.push({file:`content/people/${I.folder}/`, msg:"this folder has no institution.txt"}); return; }
-    let inst; try { inst = parseInfo(await getText(I.info)); } catch(e){ problems.push({file:I.info, msg:"could not be read"}); return; }
-    inst.acronym = inst.acronym || I.folder; inst.members = [];
-    await Promise.all(Object.entries(I.people).map(async ([pf, fs]) => {
-      const info = fs.find(f => /\/info\.txt$/i.test(f));
-      if (!info){ problems.push({file:`content/people/${I.folder}/${pf}/`, msg:"this folder has no info.txt"}); return; }
-      try { const o = parseInfo(await getText(info)); o.folder = pf; o.photo = (fs.filter(f => IMG.test(f)).sort().map(url))[0] || ""; inst.members.push(o); }
-      catch(e){ problems.push({file:info, msg:"could not be read"}); }
-    }));
-    inst.members.sort((a,b)=> a.folder.localeCompare(b.folder));
-    out.push(inst);
-  }));
-  return out.sort((a,b)=> (+a.order||99) - (+b.order||99) || a.acronym.localeCompare(b.acronym));
-}
-
-/* ---------- small helpers ---------- */
-const logoW = "assets/logo-most-pinn-white.png";
-const isUpcoming = n => !/^news$/i.test(clean(n.type)) && n.e && n.e >= today;   // news items are never "upcoming"
-function fallback(n, cls){ return `<div class="noimg ${cls||""}"><img src="${logoW}" alt=""><small>${esc(n.type||"")}</small><b>${esc(n.place || n.hostcity || n.title || "")}</b></div>`; }
-function thumb(n, cls){
-  const fb = fallback(n, cls);
-  return n.photos[0] ? `<img src="${n.photos[0]}" alt="${esc(n.photocaption || n.title)}" loading="lazy" onerror="this.replaceWith(this.nextElementSibling.content.cloneNode(true))"><template>${fb}</template>` : fb;
-}
+}).filter(o => o.d);
+const BYID = {}; ITEMS.forEach(o => BYID[o.id] = o);
+const isCurrent = n => !/^news$/i.test(clean(n.type)) && n.e >= today;   // upcoming or in progress
 const when = n => fmtRange(n.d, n.e);
-const ALL = {};
+const where = n => n.isSec ? [clean(n.from), clean(n.to)].filter(Boolean).join(" → ") + (n.place ? `, ${clean(n.place)}` : "") : clean(n.place);
 
-/* ---------- news & events ---------- */
-let NEWS = [], filter = "All", showAll = false;
+function thumb(n){
+  const fb = `<div class="noimg ${isCurrent(n)?"event":""}"><img src="${logoW}" alt=""><small>${esc(n.type||"")}</small><b>${esc(where(n) || n.title)}</b></div>`;
+  return n.photos[0] ? `<img src="${n.photos[0]}" alt="${esc(n.caption || n.title)}" loading="lazy" onerror="this.replaceWith(this.nextElementSibling.content.cloneNode(true))"><template>${fb}</template>` : fb;
+}
+let showAll = false;
 function renderNews(){
-  const filt = document.getElementById("filter");
-  const types = ["All", ...new Set(NEWS.map(n=>clean(n.type)).filter(Boolean))];
-  filt.innerHTML = types.length > 2 ? types.map(t=>`<button aria-pressed="${t===filter}" data-t="${esc(t)}">${esc(t)}</button>`).join("") : "";
-  const sel = NEWS.filter(n => filter==="All" || clean(n.type)===filter);
-  const up = sel.filter(isUpcoming).sort((a,b)=> a.d - b.d);                // soonest first
-  const past = sel.filter(n => !isUpcoming(n)).sort((a,b)=> (b.d||0) - (a.d||0)); // newest first
   const item = n => `<article class="news-item">
-      <div class="news-thumb">${thumb(n, isUpcoming(n) ? "event" : "")}</div>
+      <div class="news-thumb">${thumb(n)}</div>
       <div class="news-body">
-        <div class="meta"><span class="pill ${isUpcoming(n)?"":"aqua"}">${esc(n.type||"News")}</span><span>${esc(when(n))}</span>${n.place?`<span>${esc(n.place)}</span>`:""}</div>
+        <div class="meta"><span class="pill ${isCurrent(n)?"":"aqua"}">${esc(n.type||"News")}</span><span>${esc(when(n))}</span>${where(n)?`<span>${esc(where(n))}</span>`:""}</div>
         <h3><button data-id="${n.id}">${esc(n.title)}</button></h3>
         <p>${esc(n.summary||"")}</p>
         <button class="readmore" data-id="${n.id}">Read more</button>
       </div></article>`;
-  document.getElementById("up-list").innerHTML = up.length ? up.map(item).join("") : `<div class="empty">No upcoming events announced yet.</div>`;
+  const up = ITEMS.filter(isCurrent).sort((a,b)=> a.d - b.d);              // soonest first
+  const past = ITEMS.filter(n => !isCurrent(n)).sort((a,b)=> b.d - a.d);   // newest first
+  document.getElementById("up-wrap").hidden = !up.length;
+  document.getElementById("up-list").innerHTML = up.map(item).join("");
   const shown = showAll ? past : past.slice(0,5);
-  document.getElementById("news-list").innerHTML = past.length ? shown.map(item).join("") : `<div class="empty">Nothing here yet.</div>`;
+  document.getElementById("news-list").innerHTML = past.length ? shown.map(item).join("") : `<div class="empty">Nothing published yet.</div>`;
   document.getElementById("more-wrap").hidden = showAll || past.length <= 5;
 }
-document.getElementById("filter").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; filter=b.dataset.t; showAll=false; renderNews(); });
-document.getElementById("more").onclick = ()=>{ showAll=true; renderNews(); };
+document.getElementById("more").onclick = ()=>{ showAll = true; renderNews(); };
 
-/* ---------- secondments ---------- */
-let SEC = [];
+/* ---------- secondments section (items of type Secondment) ---------- */
 function renderSecondments(){
-  const sec = SEC.slice().sort((a,b)=>(b.d||0)-(a.d||0));                    // newest first
-  const statusOf = n => { if (n.d && n.d > today) return ["next","Upcoming"]; if (n.e && n.e < today) return ["done","Completed"]; return ["now","In progress"]; };
+  const sec = ITEMS.filter(n => n.isSec).sort((a,b)=> b.d - a.d);   // newest first
+  const statusOf = n => n.d > today ? ["next","Upcoming"] : n.e < today ? ["done","Completed"] : ["now","In progress"];
   const st = sec.map(statusOf);
-  const hosts = new Set(sec.map(n=>clean(n.hostinstitution)).filter(Boolean));
-  const days = sec.reduce((t,n)=>{ if (!n.d) return t; const stop = n.e && n.e < today ? n.e : today; return stop >= n.d ? t + Math.round((stop - n.d)/DAY) + 1 : t; }, 0);
+  const hosts = new Set(sec.map(n=>clean(n.to)).filter(Boolean));
+  const days = sec.reduce((t,n)=>{ const stop = n.e < today ? n.e : today; return stop >= n.d ? t + Math.round((stop - n.d)/DAY) + 1 : t; }, 0);
   document.getElementById("log-stats").innerHTML = [[sec.length,"secondments"],[st.filter(x=>x[0]==="done").length,"completed"],[st.filter(x=>x[0]==="now").length,"in progress"],[hosts.size,"host institutions"],[days,"days on secondment so far"]]
     .map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
   const box = document.getElementById("log-cards"), moreW = document.getElementById("log-more-wrap");
-  if (!sec.length){ box.innerHTML = `<div class="empty">The first secondments will appear here as soon as they are reported.</div>`; moreW.hidden = true; return; }
+  if (!sec.length){ box.innerHTML = `<div class="empty">The first secondments will appear here as soon as they are published.</div>`; moreW.hidden = true; return; }
   let all = false;
   const card = (n,i) => `<article class="lc">
-      <button class="lc-img" type="button" data-id="${n.id}" aria-label="Read about ${esc(n.title)}">${n.photos[0]?`<img src="${n.photos[0]}" alt="${esc(n.photocaption||n.title)}" loading="lazy" onerror="this.remove()">`:""}<span class="lc-fb"><img src="${logoW}" alt=""></span><span class="st ${st[i][0]}">${st[i][1]}</span></button>
+      <button class="lc-img" type="button" data-id="${n.id}" aria-label="Read about ${esc(n.title)}">${n.photos[0]?`<img src="${n.photos[0]}" alt="${esc(n.caption||n.title)}" loading="lazy" onerror="this.remove()">`:""}<span class="lc-fb"><img src="${logoW}" alt=""></span><span class="st ${st[i][0]}">${st[i][1]}</span></button>
       <div class="lc-body">
-        <div class="lc-who">${esc(n.name||"")}</div>
-        <div class="lc-route">${esc(n.homeinstitution||"")}<span class="arr">→</span>${esc(n.hostinstitution||"")}${n.hostcity?`, ${esc(n.hostcity)}`:""}</div>
+        <div class="lc-who">${esc(n.who||"")}</div>
+        <div class="lc-route">${esc(n.from||"")}<span class="arr">→</span>${esc(n.to||"")}${n.place?`, ${esc(n.place)}`:""}</div>
         <div class="lc-meta"><span>${esc(when(n))}</span>${n.task?`<span class="lc-task">${esc(n.task)}</span>`:""}</div>
         <p>${esc(n.summary||"")}</p>
         <button class="readmore" type="button" data-id="${n.id}">Read more</button>
@@ -1012,18 +935,15 @@ function renderSecondments(){
   document.getElementById("log-more").onclick = () => { all = true; draw(); };
 }
 
-/* ---------- item window ---------- */
+/* ---------- reading window ---------- */
 const dlg = document.getElementById("dlg");
 function openItem(id, push){
-  const n = ALL[id]; if (!n) return;
+  const n = BYID[id]; if (!n) return;
   dlg.className = "";
-  const sec = n.area === "secondments";
-  const facts = sec
-    ? [["Researcher",n.name],["Exchange",[n.homeinstitution, n.hostinstitution].filter(Boolean).join(" → ") + (n.hostcity?`, ${n.hostcity}`:"")],["Dates",when(n)],["Task",n.task]]
-    : [["Type",n.type],["Dates",when(n)],["Place",n.place]];
-  const link = !sec && /^https?:\/\//.test(clean(n.link)) ? `<p><a href="${esc(n.link)}" target="_blank" rel="noopener">More information</a></p>` : "";
-  dlg.innerHTML = `<div class="dlg-head"><span class="pill ${sec?"aqua":""}">${esc(sec?"Secondment":(n.type||"News"))}</span><button class="btn" type="button" id="dlg-close">Close</button></div>
-    ${n.photos.length?`<figure class="dlg-gallery" style="margin:0">${n.photos.map(p=>`<img src="${p}" alt="${esc(n.photocaption||n.title)}" onerror="this.remove()">`).join("")}${n.photocaption?`<figcaption>${esc(n.photocaption)}</figcaption>`:""}</figure>`:""}
+  const facts = n.isSec ? [["Researcher",n.who],["Exchange",where(n)],["Dates",when(n)],["Task",n.task]] : [["Dates",when(n)],["Place",n.place]];
+  const link = /^https?:\/\//.test(clean(n.link)) ? `<p><a href="${esc(n.link)}" target="_blank" rel="noopener">More information</a></p>` : "";
+  dlg.innerHTML = `<div class="dlg-head"><span class="pill ${isCurrent(n)?"":"aqua"}">${esc(n.type||"News")}</span><button class="btn" type="button" id="dlg-close">Close</button></div>
+    ${n.photos.length?`<figure class="dlg-gallery" style="margin:0">${n.photos.map(p=>`<img src="${p}" alt="${esc(n.caption||n.title)}" onerror="this.remove()">`).join("")}${n.caption?`<figcaption>${esc(n.caption)}</figcaption>`:""}</figure>`:""}
     <div class="dlg-body"><h3 id="dlg-title">${esc(n.title)}</h3>
       <dl>${facts.filter(f=>clean(f[1])).map(f=>`<dt>${f[0]}</dt><dd>${esc(f[1])}</dd>`).join("")}</dl>
       <div class="txt">${paras(n.text || n.summary)}</div>${link}
@@ -1032,7 +952,7 @@ function openItem(id, push){
   if (!dlg.open) dlg.showModal();
   if (push) history.replaceState(null,"","#item-"+id);
 }
-document.addEventListener("click", e=>{ const b = e.target.closest("[data-id]"); if (b && ALL[b.dataset.id]) openItem(b.dataset.id, true); });
+document.addEventListener("click", e=>{ const b = e.target.closest("[data-id]"); if (b && BYID[b.dataset.id]){ e.preventDefault(); openItem(b.dataset.id, true); } });
 dlg.addEventListener("close", ()=>{ if (location.hash.startsWith("#item-")) history.replaceState(null,"",location.pathname+location.search); dlg.className=""; });
 dlg.addEventListener("click", e=>{ if (e.target===dlg) dlg.close(); });
 const fromHash = ()=>{ const h=location.hash.slice(1); if (h.startsWith("item-")) openItem(h.slice(5), false); };
@@ -1040,49 +960,48 @@ addEventListener("hashchange", fromHash);
 
 /* ---------- consortium ---------- */
 const ini = n => String(n).split(/\s+/).map(p=>p[0]).filter(c=>c && /\p{Lu}/u.test(c)).slice(0,2).join("");
-const isPI = m => /principal|^pi$/i.test(clean(m.role));
-function person(I){
-  const pi = I.members.find(isPI) || {name:"", position:""};
-  const team = I.members.filter(m => m !== pi);
-  const wps = (String(I.roleinproject||"").match(/WP\d/g)||[]);
-  const place = [I.city,I.country].filter(x=>clean(x)).join(", ");
-  const assoc = !/beneficiary/i.test(I.type||"");
-  return `<article class="person ${assoc?"assoc":""}" id="p-${slug(I.acronym)}">
+const pimg = f => clean(f) ? asset(/^(https?:|data:)/.test(f) ? f : `content/people/${clean(f)}`) : "";
+function person(p){
+  const team = (p.team||[]).filter(t=>t && clean(t.name));
+  const wps = (String(p.role||"").match(/WP\d/g)||[]);
+  const place = [p.city,p.country].filter(x=>clean(x)).join(", ");
+  return `<article class="person ${p.status==="Beneficiary"?"":"assoc"}" id="p-${slug(p.acronym)}">
     <div class="p-main">
-      <div class="p-photo">${pi.photo?`<img src="${pi.photo}" alt="${esc(pi.name)}" loading="lazy">`:`<div class="ini">${esc(ini(pi.name))}</div>`}</div>
+      <div class="p-photo">${pimg(p.photo)?`<img src="${esc(pimg(p.photo))}" alt="${esc(p.pi)}" loading="lazy" onerror="this.outerHTML='<div class=ini>${esc(ini(p.pi))}</div>'">`:`<div class="ini">${esc(ini(p.pi))}</div>`}</div>
       <div class="p-id">
-        <h4>${esc(pi.name)}</h4>
-        <div class="pos">${esc(pi.position||"")}</div>
-        ${(/^y/i.test(I.coordinator||"")||wps.length)?`<div class="badges">${/^y/i.test(I.coordinator||"")?`<span class="coord">Coordinator</span>`:""}${wps.map(w=>`<span class="wpb">${w} leader</span>`).join("")}</div>`:""}
-        ${pi.email?`<a class="mail" href="mailto:${esc(pi.email)}">${esc(pi.email)}</a>`:""}
+        <h4>${esc(p.pi)}</h4>
+        <div class="pos">${esc(p.position)}</div>
+        ${(p.coordinator||wps.length)?`<div class="badges">${p.coordinator?`<span class="coord">Coordinator</span>`:""}${wps.map(w=>`<span class="wpb">${w} leader</span>`).join("")}</div>`:""}
+        ${p.email?`<a class="mail" href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:""}
       </div>
     </div>
     <div class="p-org">
-      ${/^https?:/.test(clean(I.website))?`<a href="${esc(I.website)}" target="_blank" rel="noopener">${esc(I.acronym)}</a>`:`<b>${esc(I.acronym)}</b>`}
-      <span>${esc(I.name||"")}${place?`<br><small>${esc(place)}</small>`:""}</span>
+      ${p.web?`<a href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.acronym)}</a>`:`<b>${esc(p.acronym)}</b>`}
+      <span>${esc(p.name)}${place?`<br><small>${esc(place)}</small>`:""}</span>
     </div>
-    <div class="p-text"><div class="role">${esc(I.roleinproject||"")}</div>${pi.description?`<p class="note">${esc(pi.description)}</p>`:""}</div>
-    ${team.length?`<div class="team"><h5>Team</h5>${team.map(t=>`<div class="member"><div class="avatar">${t.photo?`<img src="${t.photo}" alt="" loading="lazy">`:esc(ini(t.name))}</div><div>${esc(t.name)}<small>${esc(t.position||"")}</small></div></div>`).join("")}</div>`:""}
+    <div class="p-text"><div class="role">${esc(p.role)}</div>${p.note?`<p class="note">${esc(p.note)}</p>`:""}</div>
+    ${team.length?`<div class="team"><h5>Team</h5>${team.map(t=>`<div class="member"><div class="avatar">${pimg(t.photo)?`<img src="${esc(pimg(t.photo))}" alt="" loading="lazy">`:esc(ini(t.name))}</div><div>${esc(t.name)}<small>${esc(t.role)}</small></div></div>`).join("")}</div>`:""}
   </article>`;
 }
-function renderPeople(P){
-  const groups = [["Beneficiaries", P.filter(p=>/beneficiary/i.test(p.type||""))],["Associated partners", P.filter(p=>!/beneficiary/i.test(p.type||""))]].filter(g=>g[1].length);
-  document.getElementById("people").innerHTML = groups.length ? groups.map(g=>`<div class="p-group"><h3>${g[0]}</h3><div class="people">${g[1].map(person).join("")}</div></div>`).join("") : `<div class="empty">The consortium could not be loaded.</div>`;
+function renderPeople(){
+  const P = M.partners || [];
+  document.getElementById("people").innerHTML = [["Beneficiaries", P.filter(p=>p.status==="Beneficiary")],["Associated partners", P.filter(p=>p.status!=="Beneficiary")]]
+    .filter(g=>g[1].length).map(g=>`<div class="p-group"><h3>${g[0]}</h3><div class="people">${g[1].map(person).join("")}</div></div>`).join("") || `<div class="empty">The consortium could not be loaded: check content/partners.js</div>`;
   document.getElementById("g-partners").innerHTML = P.map(p=>`<a href="#p-${slug(p.acronym)}" title="${esc(p.name)}">${esc(p.acronym)}</a>`).join("");
 }
 
 /* ---------- publications ---------- */
-function renderPubs(list){
-  const all = list.filter(p=>p.title).sort((a,b)=> String(b.year||"").localeCompare(String(a.year||"")) || a.title.localeCompare(b.title));
+function renderPubs(){
+  const all = (M.publications||[]).filter(p=>p && p.title).sort((a,b)=> String(b.year||"").localeCompare(String(a.year||"")));
   document.getElementById("pubs").innerHTML = all.length
-    ? `<ul class="pubs">${all.map(p=>`<li>${esc(p.authors||"")}${p.year?` (${esc(p.year)})`:""}. <span class="t">${/^https?:/.test(clean(p.link))?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)}</span>. <em>${esc(p.venue||"")}</em>.</li>`).join("")}</ul>`
+    ? `<ul class="pubs">${all.map(p=>`<li>${esc(p.authors)}${p.year?` (${esc(p.year)})`:""}. <span class="t">${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)}</span>. <em>${esc(p.venue)}</em>.</li>`).join("")}</ul>`
     : `<div class="empty">Publications of the project will be listed here as they appear.</div>`;
 }
 
-/* ---------- glance + key dates (from settings.txt) ---------- */
+/* ---------- glance + key dates ---------- */
 const KEY = [[1,"Kick-off meeting","meet"],[6,"MS1 · 1st Fortnight, Turin","both"],[18,"2nd Fortnight, Volos · mid-term meeting","fort"],[24,"MS2","ms"],[30,"3rd Fortnight, Bilbao","fort"],[33,"MS3","ms"],[36,"Second mid-term meeting","meet"],[42,"4th Fortnight, Paris","fort"],[48,"MS4 · close-out","ms"]];
-function renderSettings(S, nextEvent){
-  const N = +S.durationmonths || 48, start = parseDate(S.projectstart);
+function renderSettings(){
+  const N = +S.durationMonths || 48, start = parseDate(S.projectStart);
   const addMonths = (d,n) => new Date(d.getFullYear(), d.getMonth()+n, d.getDate());
   const end = start ? new Date(addMonths(start, N) - DAY) : null;
   const before = start && today < start, after = end && today > end;
@@ -1097,16 +1016,16 @@ function renderSettings(S, nextEvent){
     document.getElementById("g-end").textContent = fmt(end,{month:"short",year:"numeric"});
     document.getElementById("g-dur").textContent = `${fmt(start,{month:"long",year:"numeric"})} – ${fmt(end,{month:"long",year:"numeric"})}`;
   }
+  const nx = ITEMS.filter(n => !n.isSec && n.d > today).sort((a,b)=>a.d-b.d)[0];
   const g = document.getElementById("g-next");
-  if (nextEvent){
-    const days = Math.round((nextEvent.d - today)/DAY);
-    g.innerHTML = `<span class="pill">Next</span><span class="t">${esc(nextEvent.title)}</span><span class="d">${esc(when(nextEvent))}${nextEvent.place?` · ${esc(nextEvent.place)}`:""}${days>0?` · <b>in ${days} day${days===1?"":"s"}</b>`:""}</span>`;
-    g.href = "#item-" + nextEvent.id; g.dataset.id = nextEvent.id; g.hidden = false;
+  if (nx){
+    const days = Math.round((nx.d - today)/DAY);
+    g.innerHTML = `<span class="pill">Next</span><span class="t">${esc(nx.title)}</span><span class="d">${esc(when(nx))}${nx.place?` · ${esc(nx.place)}`:""} · <b>in ${days} day${days===1?"":"s"}</b></span>`;
+    g.href = "#item-" + nx.id; g.dataset.id = nx.id; g.hidden = false;
   } else g.hidden = true;
-  // key dates track (static plan + today marker)
   const pos = m => (m - 0.5) / N * 100;
   let h = `<div class="kd-line">`;
-  if (start && !before) h += `<div class="kd-fill" style="width:${after?100:Math.min(100,(today-start)/(end-start)*100)}%"></div>`;
+  if (start && !before) h += `<div class="kd-fill" style="width:${after?100:(today-start)/(end-start)*100}%"></div>`;
   for (let y=1; y<N/12; y++) h += `<span class="kd-sep" style="left:${y*12/N*100}%"></span>`;
   for (let y=0; y<N/12; y++) h += `<span class="kd-year" style="left:${(y*12+6)/N*100}%">Year ${y+1}</span>`;
   KEY.forEach(([m,label,k]) => { h += `<span class="kd-dot ${k}" style="left:${pos(m)}%" title="Month ${m}: ${esc(label)}"></span>`; });
@@ -1116,37 +1035,19 @@ function renderSettings(S, nextEvent){
   if (start && !before && !after){ const p = (today-start)/(end-start)*100; document.querySelectorAll(".gantt .track").forEach(t => t.insertAdjacentHTML("beforeend", `<span class="now" style="left:${p}%" title="Today"></span>`)); }
 }
 
-/* ---------- check box (only on ?check or on the computer) ---------- */
-function showCheck(counts){
-  const on = location.protocol === "file:" || /^(localhost|127\.)/.test(location.hostname) || /[?&]check/.test(location.search);
+/* ---------- check box: open the site with ?check, or from the computer ---------- */
+function showCheck(){
+  const on = location.protocol === "file:" || /[?&]check/.test(location.search);
   if (!on) return;
-  const box = document.getElementById("check");
-  if (problems.length){
-    box.innerHTML = `<button type="button" onclick="this.parentNode.className=''">Close</button><strong>Check these content files:</strong><br>` + problems.map(p=>`<code>${esc(p.file)}</code>: ${esc(p.msg)}`).join("<br>");
-    box.className = "show";
-  } else {
-    box.innerHTML = `<button type="button" onclick="this.parentNode.className='ok'">Close</button>All content read correctly: ${counts}.`;
-    box.className = "show ok";
-  }
+  const missing = [["settings.js",M.settings],["partners.js",M.partners],["news_events/news_events.js",M.items],["publications.js",M.publications]].filter(x=>!x[1]).map(x=>({file:x[0], msg:"could not be read (look for a missing comma or backtick)"}));
+  const probs = [...missing, ...M.problems], box = document.getElementById("check");
+  box.innerHTML = probs.length
+    ? `<button type="button" onclick="this.parentNode.className=''">Close</button><strong>Check these content files:</strong><br>` + probs.map(p=>`<code>content/${esc(p.file)}</code>${p.line?` line ${p.line}`:""}: ${esc(p.msg)}`).join("<br>")
+    : `<button type="button" onclick="this.parentNode.className='ok'">Close</button>All content read correctly: ${ITEMS.length} news/events/secondments, ${(M.partners||[]).length} institutions, ${(M.publications||[]).length} publications.`;
+  box.className = probs.length ? "show" : "show ok";
 }
 
-/* ---------- go ---------- */
-(async function(){
-  const files = await listFiles();
-  let S = {};
-  try { S = parseInfo(await getText("content/settings.txt")); } catch(e){ problems.push({file:"content/settings.txt", msg:"could not be read"}); }
-  const [news, sec, people, pubs] = await Promise.all([loadItems(files,"news_events"), loadItems(files,"secondments"), loadPeople(files), (async()=>{
-    const map = folders(files,"publications"), out = [];
-    await Promise.all(Object.values(map).map(async fs => { const i = fs.find(f=>/\/info\.txt$/i.test(f)); if (i) try { out.push(parseInfo(await getText(i))); } catch(e){} }));
-    return out; })()]);
-  NEWS = news.filter(n=>n.d); SEC = sec.filter(n=>n.d);
-  [...NEWS, ...SEC].forEach(n => ALL[n.id] = n);
-  const next = NEWS.filter(isUpcoming).sort((a,b)=>a.d-b.d)[0];
-  renderSettings(S, next);
-  renderNews(); renderSecondments(); renderPeople(people); renderPubs(pubs);
-  fromHash();
-  showCheck(`${NEWS.length} news/events, ${SEC.length} secondments, ${people.length} institutions, ${pubs.length} publications`);
-})();
+renderSettings(); renderNews(); renderSecondments(); renderPeople(); renderPubs(); fromHash(); showCheck();
 
 /* ---------- static parts ---------- */
 const star=(cx,cy)=>{let d="";for(let i=0;i<10;i++){const r=i%2?12:30,a=-Math.PI/2+i*Math.PI/5;d+=(i?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+" "+(cy+r*Math.sin(a)).toFixed(1);}return `<path d="${d}Z"/>`;};

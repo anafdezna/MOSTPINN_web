@@ -1,18 +1,14 @@
-WEB DE MOST-PINN - ESTRUCTURA
-=============================
+WEB DE MOST-PINN
+================
+index.html      La página. No se toca para actualizar contenidos.
+assets/         Logo e imágenes fijas.
+content/        TODO lo que cambia:
+  settings.js                     fecha de inicio del proyecto
+  partners.js                     consorcio (instituciones, IP, equipos)
+  people/                         fotos de las personas
+  news_events/news_events.js      noticias, eventos y estancias (lo nuevo arriba)
+  news_events/photos/             fotos de noticias, eventos y estancias
+  publications.js                 publicaciones
 
-index.html        La página. NO se edita para actualizar contenidos.
-assets/           Logo e imágenes fijas.
-content/          TODO lo que cambia. La web detecta sola cada carpeta nueva.
-  settings.txt      Fecha de inicio del proyecto.
-  news_events/      Una carpeta por noticia o evento   (info.txt + fotos)
-  secondments/      Una carpeta por estancia           (info.txt + fotos)
-  people/           Una carpeta por institución (institution.txt) y, dentro,
-                    una carpeta por persona            (info.txt + photo.jpg)
-  publications/     Una carpeta por publicación        (info.txt)
-  Las carpetas que empiezan por _ son plantillas y no se publican.
-tools/            Script que usa GitHub para listar el contenido. No se toca.
-.github/          Instrucciones de publicación automática para GitHub. No se toca.
-
-Para comprobar que todo se ha leído bien, abre la web con ?check al final
-de la dirección, por ejemplo:  https://anafdezna.github.io/MOSTPINN_web/?check
+Comprobar: abrir la web con ?check al final de la dirección
+(o hacer doble clic en index.html en el ordenador).

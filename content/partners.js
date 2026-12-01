@@ -1,16 +1,17 @@
 /* =====================================================================
-   MOST-PINN · PARTNERS, PRINCIPAL INVESTIGATORS AND TEAM MEMBERS
+   MOST-PINN · CONSORTIUM (institutions, principal investigators, teams)
    ---------------------------------------------------------------------
-   Photos are stored in content/people/ . Write only the file name,
-   e.g.  photo: `nava.jpg`,   Leave `` empty to show the initials.
-   To add a team member, copy one line of "team" and change it.
-   ORDER: coordinator first, then work-package leaders (WP1 ENSAM, WP2 BSC,
-   WP3 UPV/EHU, WP4 UTHESSALY, WP5 BCAM), then the industrial partner and the
-   associated partners in task order (T2.2 CONICET, T3.1 UNAL, T3.2 PUCV).
+   PHOTO OF A PERSON
+     1. Save the photo in the folder content/people/  (e.g. muga.jpg)
+     2. Write the file name in "photo" for that person:  photo: `muga.jpg`,
+     If "photo" is empty (``), the website shows the initials.
 
-   ORDER: the website shows the partners in the order of this list.
-   Beneficiaries: coordinator first, then by work package led (WP1 to WP5),
-   then the industrial partner. Associated partners: by task led (T2.2, T3.1, T3.2).
+   NEW TEAM MEMBER
+     Copy one line inside "team", paste it below and change it:
+     { name: `Name Surname`, role: `PhD candidate`, photo: `` },
+
+   RULES: values go between backticks ` `, and every line ends with a comma.
+   The website shows the institutions in the order of this list.
    ===================================================================== */
 
 MOSTPINN.partners = [
