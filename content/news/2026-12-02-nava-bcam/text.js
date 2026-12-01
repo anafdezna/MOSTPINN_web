@@ -7,8 +7,8 @@ MOSTPINN.add({
   route:   `POLITO → BCAM, Bilbao`,
   dates:   `2–6 December 2026`,
   task:    `T1.1`,
-  photos:  [],
-  caption: ``,
+  photos:  [`photo1.jpg`],
+  caption: `BCAM – Basque Center for Applied Mathematics, Bilbao`,
   summary: `Project coordinator Vincenzo Nava visits the Basque Center for Applied Mathematics in Bilbao to work on Task 1.1 of MOST-PINN with the BCAM team.`,
   text: `
 From 2 to 6 December 2026, Vincenzo Nava, Associate Professor at Politecnico di Torino and coordinator of MOST-PINN, is visiting BCAM – Basque Center for Applied Mathematics in Bilbao, hosted by Ana Fernández-Navamuel, leader of WP5.
